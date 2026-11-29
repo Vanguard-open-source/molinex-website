@@ -24,7 +24,7 @@ function setLanguage(lang) {
   const t = T[lang];
   text('#about-product .eyebrow, #about-product h2, #about-product .product-copy p:not(.eyebrow)', t.product);
   text('.footer-product-link', t.product[0]);
-  text('.nav-links > a:not(.button)', t.nav); text('.nav-links .button:not(.app-link)', t.contact[2]); text('.app-link', lang === 'es' ? 'Abrir aplicación Molinex' : 'Open Molinex App'); text('.hero .eyebrow, .hero h1, .hero-text, .hero-actions .button-accent, .hero-actions .button-secondary', t.hero);
+  text('.nav-links > a:not(.button):not(.team-nav-link)', t.nav); text('.nav-links .button:not(.app-link)', t.contact[2]); text('.app-link', lang === 'es' ? 'Abrir aplicación Molinex' : 'Open Molinex App'); text('.hero .eyebrow, .hero h1, .hero-text, .hero-actions .button-accent, .hero-actions .button-secondary', t.hero);
   text('.trust-row span', t.trust); text('#solution .eyebrow, #solution h2, .challenge-grid h3', t.challenge);
   text('#features .eyebrow, #features h2, #features p:not(.eyebrow), #features h3', t.feature); text('#audiences .eyebrow, #audiences h2, #audiences p:not(.eyebrow), #audiences h3, #audiences .audience-tag', t.audience);
   text('#benefits .eyebrow, #benefits h2, #benefits p:not(.eyebrow), #benefits h3, #benefits .benefit-value', t.benefits); text('#how-it-works .eyebrow, #how-it-works h2', t.process); text('#plans .eyebrow, #plans h2', t.plans);
@@ -34,6 +34,7 @@ function setLanguage(lang) {
   setProductVideoLanguage(lang);
   text('.feature-card a', es ? 'Abrir aplicación Molinex →' : 'Open Molinex App →');
   contactExperience.setLanguage(lang);
+  setTeamLanguage(lang);
   document.documentElement.lang = lang; document.title = es ? 'Molinex | Inteligencia para mejores molinos de arroz' : 'Molinex | Intelligence for better rice milling';
   document.querySelector('meta[name="description"]').content = es ? 'Molinex ayuda a los molinos de arroz a mejorar su producción, reducir pérdidas y anticipar fallas.' : T.en.hero[2];
   document.querySelectorAll('.language-button').forEach(b => { const active = b.dataset.language === lang; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active); });
@@ -64,6 +65,12 @@ const loadPlanCatalog = MolinexPlans.create({
 const setProductVideoLanguage = MolinexProductVideo.init({
   section: document.querySelector('#about-product'),
   videoId: window.MOLINEX_MEDIA_CONFIG?.productVideoId
+});
+
+const setTeamLanguage = MolinexTeam.init({
+  section: document.querySelector('#about-team'),
+  videoId: window.MOLINEX_MEDIA_CONFIG?.teamVideoId,
+  getCopy: language => T[language].team
 });
 
 async function loadTranslations() {

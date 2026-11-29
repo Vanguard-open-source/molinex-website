@@ -110,5 +110,16 @@
     "submit": "Solicitar información",
     "validation": "Ingresa un valor dentro del límite de caracteres indicado.",
     "privacy": "Cuando el contacto está disponible, al enviar se comparten tu nombre, correo, empresa y mensaje con Molinex para responder tu consulta. Si no se confirma la recepción, los datos permanecen en este formulario. Molinex es un proyecto académico; no incluyas información sensible."
+  },
+  "team": {
+    "eyebrow": "Sobre el equipo",
+    "title": "Conoce a Vanguard, el equipo detrás de Molinex.",
+    "intro": "Cinco estudiantes colaboran en Molinex, un proyecto académico para molinos de arroz.",
+    "nav": "Equipo",
+    "members": "Integrantes de Vanguard",
+    "videoTitle": "Conoce al equipo Vanguard",
+    "videoDescription": "Conoce a los cinco integrantes y sus aportes a Molinex. El video del equipo aparecerá aquí cuando esté disponible.",
+    "play": "Reproducir el video del equipo",
+    "link": "Ver el video del equipo en YouTube"
   }
 }

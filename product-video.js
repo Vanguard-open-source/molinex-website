@@ -12,7 +12,7 @@
     }
   };
 
-  function init({ section, videoId }) {
+  function init({ section, videoId, labels = messages }) {
     if (typeof videoId !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(videoId) || videoId.length !== 11) {
       return () => {};
     }
@@ -23,7 +23,7 @@
     let player;
 
     function setLanguage(language) {
-      const copy = language === 'es' ? messages.es : messages.en;
+      const copy = language === 'es' ? labels.es : labels.en;
       play.textContent = copy.button;
       link.textContent = copy.link;
       if (player) player.title = copy.title;
