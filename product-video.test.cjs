@@ -48,7 +48,7 @@ test('the landing shows the local poster after the hero with inert controls by d
   assert.match(product[0], /<button[^>]*type="button" hidden>/);
   assert.match(product[0], /<a class="product-video-link" hidden>/);
   assert.doesNotMatch(product[0], /<iframe/);
-  assert.match(readFileSync(join(__dirname, 'media-config.js'), 'utf8'), /productVideoId: null/);
+  assert.match(readFileSync(join(__dirname, 'media-config.js'), 'utf8'), /productVideoId: 'https:\/\/youtu\.be\/2xwqsVhfKFI'/);
 });
 
 test('missing or invalid YouTube IDs leave the poster visible and links inactive', () => {
