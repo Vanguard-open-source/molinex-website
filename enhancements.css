@@ -89,3 +89,33 @@ h1,h2,h3,.brand,.button,.eyebrow,.plan-name,.audience-tag{font-family:Poppins,In
 .team-video-layout h3 { font-size: 1.5rem; margin: 0 0 1rem; }
 .team-video-layout p { color: var(--muted); }
 .team-poster img { width: 100%; max-height: 100%; height: 100%; object-fit: cover; }
+
+/* Keep the contact form, long member names and both video frames inside their tracks. */
+.team-grid > li, .team-video-layout > *, .product-layout > *, .cta-grid > * { min-width: 0; }
+.team-grid h3, .team-video-layout p, .contact-form { overflow-wrap: anywhere; }
+.product-video-frame { width: 100%; min-width: 0; }
+.contact-form { min-width: 0; }
+.contact-form input, .contact-form textarea { min-width: 0; font-size: 1rem; }
+.contact-form textarea { resize: vertical; }
+.contact-form label { font-size: .9rem; }
+.product-video-play { max-width: calc(100% - 2rem); white-space: normal; }
+/* The extra team link needs a collapsed menu on tablets and small laptops. */
+@media (min-width: 851px) and (max-width: 1180px) {
+  .menu-toggle { display: block; }
+  .nav-links { display: none; position: absolute; left: 20px; right: 20px; top: 69px; flex-direction: column; align-items: stretch; gap: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 10px 8px; }
+  .nav-links .button { text-align: center; margin-top: 8px; }
+}
+@media (max-width: 850px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-video-layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .team-video-layout { margin-top: 2rem; }
+}
+@media (max-width: 560px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+  .team-grid li { padding: 1.25rem; }
+  .contact-form { padding: 1.25rem; }
+  .contact-form .button { width: 100%; }
+  .team-section .section-heading { margin-bottom: 2rem; }
+}
