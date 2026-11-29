@@ -63,15 +63,14 @@ const contactExperience = MolinexContact.init({
       throw Object.assign(new Error('Shared inquiry adapter is not installed'), { code: 'CONTACT_UNAVAILABLE' });
     }
     const api = window.MolinexLandingApi.create({
-      apiBaseUrl: window.MOLINEX_CONFIG?.apiBaseUrl || (loopback ? 'http://127.0.0.1:8080/api/v1' : '/api/v1')
+      apiBaseUrl: window.MOLINEX_CONFIG.apiBaseUrl
     });
     return api.submitInquiry(body, language);
   }
 });
-const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const loadPlanCatalog = MolinexPlans.create({
   document,
-  apiBaseUrl: window.MOLINEX_CONFIG?.apiBaseUrl || (loopback ? 'http://127.0.0.1:8080/api/v1' : '/api/v1')
+  apiBaseUrl: window.MOLINEX_CONFIG.apiBaseUrl
 });
 
 const setProductVideoLanguage = MolinexProductVideo.init({
