@@ -1,9 +1,33 @@
 {
-  "product": ["About the product", "Get to know Molinex", "Molinex helps rice mills bring production, quality and maintenance records together. Compare yield and quality across lots, follow equipment service history and choose a subscription plan for your mill."],
-  "nav": ["Solution", "Features", "Plans"],
-  "hero": ["Operational intelligence for rice mills", "Turn mill data into better decisions.", "Molinex connects production, quality, raw materials and maintenance data so your team can reduce losses, detect anomalies and improve performance.", "Open Molinex App", "Discover Molinex →"],
-  "trust": ["✓ Data in one place", "✓ Built for rice mills", "✓ Web-based SaaS"],
-  "challenge": ["The challenge", "Good decisions need connected information.", "Scattered data", "Unexpected downtime", "Hidden losses"],
+  "product": [
+    "About the product",
+    "Get to know Molinex",
+    "Molinex helps rice mills bring production, quality and maintenance records together. Compare yield and quality across lots, follow equipment service history and choose a subscription plan for your mill."
+  ],
+  "nav": [
+    "Solution",
+    "Features",
+    "Plans"
+  ],
+  "hero": [
+    "Operational intelligence for rice mills",
+    "Turn mill data into better decisions.",
+    "Molinex connects production, quality, raw materials and maintenance data so your team can reduce losses, detect anomalies and improve performance.",
+    "Open Molinex App",
+    "Discover Molinex →"
+  ],
+  "trust": [
+    "✓ Data in one place",
+    "✓ Built for rice mills",
+    "✓ Web-based SaaS"
+  ],
+  "challenge": [
+    "The challenge",
+    "Good decisions need connected information.",
+    "Scattered data",
+    "Unexpected downtime",
+    "Hidden losses"
+  ],
   "feature": [
     "Rice mill operations",
     "Production, quality and maintenance in one place.",
@@ -44,8 +68,47 @@
     "Coordinate follow-up across roles.",
     "Administrators, operators and technicians can refer to the same records when discussing an issue."
   ],
-  "process": ["How it works", "A simple path from records to recommendations."],
-  "plans": ["Plans that grow with your mill", "Start with what you need today."],
-  "contact": ["Ready to improve your operation?", "Let’s find the right starting point for your mill.", "Request information"],
-  "more": ["Open Molinex App →", "Custom quote", "Learn more", "Full name", "Work email", "Mill size", "What would you like to improve?", "Demo form: connect a backend before collecting customer requests."]
+  "process": [
+    "How it works",
+    "A simple path from records to recommendations."
+  ],
+  "plans": [
+    "Plans that grow with your mill",
+    "Start with what you need today."
+  ],
+  "contact": [
+    "Ready to improve your operation?",
+    "Let’s find the right starting point for your mill.",
+    "Request information"
+  ],
+  "more": [
+    "Open Molinex App →",
+    "Custom quote",
+    "Learn more",
+    "Full name",
+    "Work email",
+    "Mill size",
+    "What would you like to improve?",
+    "Demo form: connect a backend before collecting customer requests."
+  ],
+  "contactExperience": {
+    "intro": "Tell us about your mill and the challenges you want to solve.",
+    "labels": [
+      "Full name",
+      "Work email",
+      "Company or mill",
+      "What would you like to improve?"
+    ],
+    "help": "All fields are required. Include up to 2,000 characters in your message.",
+    "idle": "Your inquiry is only confirmed after the server accepts it.",
+    "invalid": "Check the required fields, email and character limits.",
+    "sending": "Sending inquiry…",
+    "sent": "Thank you. Molinex confirmed and stored your inquiry.",
+    "rejected": "Your inquiry was not accepted. Review the fields and try again; your entries are preserved.",
+    "error": "We could not confirm receipt. Your entries are preserved. Check your connection before trying again.",
+    "unavailable": "Contact is temporarily unavailable. Your entries are preserved; please try again later.",
+    "submit": "Request information",
+    "validation": "Enter a value within the indicated character limit.",
+    "privacy": "When contact is available, submitting sends your name, email, company and message to Molinex to answer your inquiry. If delivery cannot be confirmed, your entries stay in this form. Molinex is an academic project; do not include sensitive information."
+  }
 }

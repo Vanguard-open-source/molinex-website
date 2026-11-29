@@ -146,12 +146,13 @@
         <div class="container cta-grid">
           <div><p class="eyebrow">Ready to improve your operation?</p><h2>Let’s find the right starting point for your mill.</h2><p>Tell us a little about your operation and the challenges you want to solve.</p></div>
           <form class="contact-form" id="contact-form" novalidate>
-            <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required />
-            <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required />
-            <label for="mill-size">Mill size</label><select id="mill-size" name="mill-size" required><option value="">Select an option</option><option>Small</option><option>Medium</option><option>Large</option></select>
-            <label for="message">What would you like to improve?</label><textarea id="message" name="message" rows="4" required></textarea>
+            <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required />
+            <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required />
+            <label for="company-name">Company or mill</label><input id="company-name" name="company-name" type="text" autocomplete="organization" maxlength="160" required />
+            <label for="message">What would you like to improve?</label><textarea id="message" name="message" rows="4" maxlength="2000" required aria-describedby="contact-help"></textarea>
+            <p id="contact-help">All fields are required. Include up to 2,000 characters in your message.</p>
             <button class="button" type="submit">Request information</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite">Demo form: connect a backend before collecting customer requests.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">Your inquiry is only confirmed after the server accepts it.</p>
           </form>
         </div>
       </section>
@@ -162,10 +163,11 @@
       <div class="container footer-bottom"><span>© 2026 Vanguard. Molinex is an academic project.</span><span class="footer-language">English · Español</span></div>
     </footer>
     <section class="legal-content" id="terms" aria-labelledby="terms-title"><div class="container"><h2 id="terms-title">Terms and conditions</h2><p>Molinex is presented as an academic project. Product availability, features and plan conditions are subject to validation and commercial agreement.</p></div></section>
-    <section class="legal-content" id="privacy" aria-labelledby="privacy-title"><div class="container"><h2 id="privacy-title">Privacy policy</h2><p>This prototype does not transmit or store contact form data. A production version will publish its data practices before collecting personal information.</p></div></section>
+    <section class="legal-content" id="privacy" aria-labelledby="privacy-title"><div class="container"><h2 id="privacy-title">Privacy policy</h2><p>When contact is available, submitting sends your name, email, company and message to Molinex to answer your inquiry. If delivery cannot be confirmed, your entries stay in this form. Molinex is an academic project; do not include sensitive information.</p></div></section>
     <script src="plans.js"></script>
     <script src="media-config.js"></script>
     <script src="product-video.js"></script>
+    <script src="contact.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -70,3 +70,11 @@ h1,h2,h3,.brand,.button,.eyebrow,.plan-name,.audience-tag{font-family:Poppins,In
   margin-top: .75rem;
   color: var(--teal-dark);
 }
+
+/* Contact feedback must remain readable on the white form surface. */
+.contact-form #contact-help, .cta-section .contact-form .form-status { color: var(--muted); font-size: .9rem; }
+.contact-form #contact-help { margin: 0 0 1rem; }
+.contact-form .form-status[data-state="sent"] { color: #076340; }
+.contact-form .form-status:is([data-state="error"], [data-state="rejected"], [data-state="invalid"], [data-state="unavailable"]) { color: #9b2920; }
+.contact-form [aria-invalid="true"] { border-color: #9b2920; }
+.contact-form button:disabled { opacity: .7; cursor: wait; }

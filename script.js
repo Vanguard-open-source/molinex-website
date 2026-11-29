@@ -32,8 +32,8 @@ function setLanguage(lang) {
   const es = lang === 'es';
   loadPlanCatalog(lang);
   setProductVideoLanguage(lang);
-  const more = es ? ['Abrir aplicación Molinex →','Nombre completo','Correo laboral','Tamaño del molino','¿Qué te gustaría mejorar?','Formulario de demostración: conecta un backend antes de recopilar solicitudes.'] : ['Open Molinex App →','Full name','Work email','Mill size','What would you like to improve?','Demo form: connect a backend before collecting customer requests.'];
-  text('.feature-card a', more[0]); text('.contact-form label', more.slice(1,5)); text('#form-status', more[5]);
+  text('.feature-card a', es ? 'Abrir aplicación Molinex →' : 'Open Molinex App →');
+  contactExperience.setLanguage(lang);
   document.documentElement.lang = lang; document.title = es ? 'Molinex | Inteligencia para mejores molinos de arroz' : 'Molinex | Intelligence for better rice milling';
   document.querySelector('meta[name="description"]').content = es ? 'Molinex ayuda a los molinos de arroz a mejorar su producción, reducir pérdidas y anticipar fallas.' : T.en.hero[2];
   document.querySelectorAll('.language-button').forEach(b => { const active = b.dataset.language === lang; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active); });
@@ -41,8 +41,20 @@ function setLanguage(lang) {
 }
 document.querySelectorAll('.language-button').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.language)));
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }));
-const form = document.querySelector('#contact-form'); const status = document.querySelector('#form-status');
-form.addEventListener('submit', e => { e.preventDefault(); const es = document.documentElement.lang === 'es'; if (!form.checkValidity()) { status.textContent = es ? 'Completa todos los campos obligatorios.' : 'Please complete all required fields.'; status.style.color='#a33a2b'; form.reportValidity(); return; } status.textContent = es ? 'Gracias. Recibimos tu solicitud.' : 'Thanks. Your request has been received.'; status.style.color='#087653'; form.reset(); });
+const contactExperience = MolinexContact.init({
+  form: document.querySelector('#contact-form'),
+  status: document.querySelector('#form-status'),
+  getCopy: language => T[language].contactExperience,
+  submitInquiry: (body, language) => {
+    if (!window.MolinexLandingApi?.create) {
+      throw Object.assign(new Error('Shared inquiry adapter is not installed'), { code: 'CONTACT_UNAVAILABLE' });
+    }
+    const api = window.MolinexLandingApi.create({
+      apiBaseUrl: window.MOLINEX_CONFIG?.apiBaseUrl || (loopback ? 'http://127.0.0.1:8080/api/v1' : '/api/v1')
+    });
+    return api.submitInquiry(body, language);
+  }
+});
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const loadPlanCatalog = MolinexPlans.create({
   document,
@@ -63,7 +75,7 @@ async function loadTranslations() {
     en: { ...T.en, ...en },
     es: { ...T.es, ...es }
   };
-  setLanguage(localStorage.getItem('molinex-language') || 'en');
+  setLanguage(localStorage.getItem('molinex-language') === 'es' ? 'es' : 'en');
 }
 
-loadTranslations().catch(() => setLanguage(localStorage.getItem('molinex-language') || 'en'));
+loadTranslations().catch(() => setLanguage(localStorage.getItem('molinex-language') === 'es' ? 'es' : 'en'));

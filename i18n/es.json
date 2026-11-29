@@ -1,9 +1,33 @@
 {
-  "product": ["Sobre el producto", "Conoce Molinex", "Molinex ayuda a los molinos de arroz a reunir sus registros de producción, calidad y mantenimiento. Compara el rendimiento y la calidad por lote, consulta el historial de los equipos y elige un plan de suscripción para tu molino."],
-  "nav": ["Solución", "Funciones", "Planes"],
-  "hero": ["Inteligencia operativa para molinos de arroz", "Convierte los datos de tu molino en mejores decisiones.", "Molinex conecta los datos de producción, calidad, materia prima y mantenimiento para reducir pérdidas, detectar anomalías y mejorar el rendimiento.", "Abrir aplicación Molinex", "Conoce Molinex →"],
-  "trust": ["✓ Datos en un solo lugar", "✓ Diseñado para molinos de arroz", "✓ SaaS basado en la web"],
-  "challenge": ["El desafío", "Las buenas decisiones necesitan información conectada.", "Datos dispersos", "Paradas inesperadas", "Pérdidas ocultas"],
+  "product": [
+    "Sobre el producto",
+    "Conoce Molinex",
+    "Molinex ayuda a los molinos de arroz a reunir sus registros de producción, calidad y mantenimiento. Compara el rendimiento y la calidad por lote, consulta el historial de los equipos y elige un plan de suscripción para tu molino."
+  ],
+  "nav": [
+    "Solución",
+    "Funciones",
+    "Planes"
+  ],
+  "hero": [
+    "Inteligencia operativa para molinos de arroz",
+    "Convierte los datos de tu molino en mejores decisiones.",
+    "Molinex conecta los datos de producción, calidad, materia prima y mantenimiento para reducir pérdidas, detectar anomalías y mejorar el rendimiento.",
+    "Abrir aplicación Molinex",
+    "Conoce Molinex →"
+  ],
+  "trust": [
+    "✓ Datos en un solo lugar",
+    "✓ Diseñado para molinos de arroz",
+    "✓ SaaS basado en la web"
+  ],
+  "challenge": [
+    "El desafío",
+    "Las buenas decisiones necesitan información conectada.",
+    "Datos dispersos",
+    "Paradas inesperadas",
+    "Pérdidas ocultas"
+  ],
   "feature": [
     "Operación del molino de arroz",
     "Producción, calidad y mantenimiento en un solo lugar.",
@@ -44,8 +68,47 @@
     "Coordina el seguimiento entre roles.",
     "Administradores, operadores y técnicos pueden consultar los mismos registros al revisar una incidencia."
   ],
-  "process": ["Cómo funciona", "Un camino simple de los registros a las recomendaciones."],
-  "plans": ["Planes que crecen con tu molino", "Comienza con lo que necesitas hoy."],
-  "contact": ["¿Listo para mejorar tu operación?", "Encontremos el punto de partida ideal para tu molino.", "Solicitar información"],
-  "more": ["Abrir aplicación Molinex →", "Cotización personalizada", "Conocer más", "Nombre completo", "Correo laboral", "Tamaño del molino", "¿Qué te gustaría mejorar?", "Formulario de demostración: conecta un backend antes de recopilar solicitudes."]
+  "process": [
+    "Cómo funciona",
+    "Un camino simple de los registros a las recomendaciones."
+  ],
+  "plans": [
+    "Planes que crecen con tu molino",
+    "Comienza con lo que necesitas hoy."
+  ],
+  "contact": [
+    "¿Listo para mejorar tu operación?",
+    "Encontremos el punto de partida ideal para tu molino.",
+    "Solicitar información"
+  ],
+  "more": [
+    "Abrir aplicación Molinex →",
+    "Cotización personalizada",
+    "Conocer más",
+    "Nombre completo",
+    "Correo laboral",
+    "Tamaño del molino",
+    "¿Qué te gustaría mejorar?",
+    "Formulario de demostración: conecta un backend antes de recopilar solicitudes."
+  ],
+  "contactExperience": {
+    "intro": "Cuéntanos sobre tu molino y los desafíos que quieres resolver.",
+    "labels": [
+      "Nombre completo",
+      "Correo laboral",
+      "Empresa o molino",
+      "¿Qué te gustaría mejorar?"
+    ],
+    "help": "Todos los campos son obligatorios. El mensaje admite hasta 2.000 caracteres.",
+    "idle": "Tu consulta solo se confirma cuando el servidor la acepta.",
+    "invalid": "Revisa los campos obligatorios, el correo y los límites de caracteres.",
+    "sending": "Enviando consulta…",
+    "sent": "Gracias. Molinex confirmó y guardó tu consulta.",
+    "rejected": "Tu consulta no fue aceptada. Revisa los campos y vuelve a intentarlo; conservamos tus datos.",
+    "error": "No pudimos confirmar la recepción. Conservamos tus datos. Revisa la conexión antes de volver a enviar.",
+    "unavailable": "El contacto no está disponible temporalmente. Conservamos tus datos; vuelve a intentarlo más tarde.",
+    "submit": "Solicitar información",
+    "validation": "Ingresa un valor dentro del límite de caracteres indicado.",
+    "privacy": "Cuando el contacto está disponible, al enviar se comparten tu nombre, correo, empresa y mensaje con Molinex para responder tu consulta. Si no se confirma la recepción, los datos permanecen en este formulario. Molinex es un proyecto académico; no incluyas información sensible."
+  }
 }
