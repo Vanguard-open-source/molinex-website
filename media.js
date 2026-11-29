@@ -1,5 +1,9 @@
 /* Shared media infrastructure; section content stays with each consumer. */
 (function (root) {
+  const defaultLabels = {
+    en: { button: 'Play video', link: 'Watch on YouTube', title: 'Molinex video' },
+    es: { button: 'Reproducir video', link: 'Ver en YouTube', title: 'Video de Molinex' }
+  };
   const idPattern = /^[A-Za-z0-9_-]{11}$/;
 
   function normalizeVideoId(value) {
@@ -27,7 +31,7 @@
       !value.split('/').includes('..') ? value : null;
   }
 
-  function init({ section, videoId, labels, title, poster } = {}) {
+  function init({ section, videoId, labels = defaultLabels, title, poster } = {}) {
     if (!section) return () => {};
     const safePoster = localPoster(poster);
     if (safePoster) {
@@ -35,16 +39,20 @@
       if (image) image.src = safePoster;
     }
     const id = normalizeVideoId(videoId);
-    if (!id) return () => {};
     const frame = section.querySelector('.product-video-frame');
     const play = frame?.querySelector('.product-video-play');
     const link = section.querySelector('.product-video-link');
     if (!play || !link) return () => {};
+    play.hidden = true;
+    link.hidden = true;
+    if (!id) return () => {};
+    frame.classList?.add('molinex-media-frame');
+    play.type = 'button';
     let player;
     let copy;
     function setLanguage(language) {
       const lang = language === 'es' ? 'es' : 'en';
-      const label = labels[lang];
+      const label = labels[lang] || defaultLabels[lang];
       copy = { ...label, title: typeof title === 'string' && title ? title :
         typeof title?.[lang] === 'string' && title[lang] ? title[lang] : label.title };
       play.textContent = copy.button;
@@ -54,10 +62,14 @@
     link.href = 'https://www.youtube.com/watch?v=' + id;
     setLanguage(section.ownerDocument.documentElement.lang);
     play.addEventListener('click', () => {
+      if (player) return;
       player = section.ownerDocument.createElement('iframe');
       player.title = copy.title;
       player.src = 'https://www.youtube-nocookie.com/embed/' + id;
       player.allowFullscreen = true;
+      player.allow = 'fullscreen; encrypted-media; picture-in-picture';
+      player.tabIndex = 0;
+
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.replaceChildren(player);
       player.focus();
