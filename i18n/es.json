@@ -115,7 +115,14 @@
     "footer.languages": "Inglés · Español",
     "legal.terms-title": "Términos y condiciones",
     "legal.terms-description": "Esta landing pública presenta Molinex como un proyecto académico. Los pagos, las suscripciones y el registro de cuentas o molinos ocurren únicamente en la aplicación Molinex. La disponibilidad y las condiciones de los planes siguen sujetas a validación.",
-    "legal.privacy-title": "Política de privacidad"
+    "legal.privacy-title": "Política de privacidad",
+    "home.explore": "Explora Molinex",
+    "home.product": "Producto",
+    "home.product-description": "Descubre qué puede hacer Molinex por tu molino.",
+    "home.team": "Equipo Vanguard",
+    "home.team-description": "Conoce a las cinco personas detrás de Molinex.",
+    "home.plans": "Planes de suscripción",
+    "home.plans-description": "Compara las opciones para tu operación."
   },
   "contactExperience": {
     "intro": "Cuéntanos sobre tu molino y los desafíos que quieres resolver.",

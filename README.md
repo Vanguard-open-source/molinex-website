@@ -112,3 +112,6 @@ Release creation, `main` updates and deployment remain separate team-approved st
 
 The latest executed checks and remaining release conditions are recorded in
 [`docs/release-acceptance.md`](docs/release-acceptance.md).
+
+The homepage integration review and instructions for adding the two approved YouTube
+links are in [`docs/homepage-integration.md`](docs/homepage-integration.md).
