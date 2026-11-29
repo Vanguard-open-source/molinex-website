@@ -118,11 +118,9 @@
 
       <section class="section plans-section" id="plans">
         <div class="container section-heading"><p class="eyebrow">Plans that grow with your mill</p><h2>Start with what you need today.</h2><p>Choose the operational visibility that matches the size and goals of your business.</p></div>
-        <div class="container plans-grid">
-          <article class="plan-card"><p class="plan-name">Basic</p><h3>For starting visibility</h3><p class="plan-description">Core tools for smaller mills beginning their digital journey.</p><p class="plan-price">Custom quote</p><ul><li>Operational dashboard</li><li>Production records</li><li>Basic quality indicators</li></ul><a class="button button-outline" href="#contact">Learn more</a></article>
-          <article class="plan-card popular"><span class="popular-label">Most flexible</span><p class="plan-name">Professional</p><h3>For connected operations</h3><p class="plan-description">More context and control for growing teams.</p><p class="plan-price">Custom quote</p><ul><li>Everything in Basic</li><li>Lot traceability</li><li>Maintenance management</li><li>Alerts and recommendations</li></ul><a class="button button-accent" href="#contact">Learn more</a></article>
-          <article class="plan-card"><p class="plan-name">Enterprise</p><h3>For advanced performance</h3><p class="plan-description">A broader view for complex operations and multiple teams.</p><p class="plan-price">Custom quote</p><ul><li>Everything in Professional</li><li>Advanced reports</li><li>Operational trends</li><li>Scalable support</li></ul><a class="button button-outline" href="#contact">Learn more</a></article>
-        </div>
+        <p class="container" id="plans-status" role="status">Loading current plans…</p>
+        <noscript><p class="container">Enable JavaScript to view current plans.</p></noscript>
+        <div class="container plans-grid" id="plans-catalog"></div>
       </section>
 
       <section class="section cta-section" id="contact">
@@ -146,6 +144,7 @@
     </footer>
     <section class="legal-content" id="terms" aria-labelledby="terms-title"><div class="container"><h2 id="terms-title">Terms and conditions</h2><p>Molinex is presented as an academic project. Product availability, features and plan conditions are subject to validation and commercial agreement.</p></div></section>
     <section class="legal-content" id="privacy" aria-labelledby="privacy-title"><div class="container"><h2 id="privacy-title">Privacy policy</h2><p>This prototype does not transmit or store contact form data. A production version will publish its data practices before collecting personal information.</p></div></section>
+    <script src="plans.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
