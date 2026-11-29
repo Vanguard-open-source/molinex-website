@@ -58,7 +58,9 @@ function setLanguage(lang) {
   contactExperience.setLanguage(lang);
   setTeamLanguage(lang);
   document.documentElement.lang = lang; document.title = es ? 'Molinex | Inteligencia para mejores molinos de arroz' : 'Molinex | Intelligence for better rice milling';
-  document.querySelector('meta[name="description"]').content = es ? 'Molinex ayuda a los molinos de arroz a mejorar su producción, reducir pérdidas y anticipar fallas.' : T.en.hero[2];
+  document.querySelector('meta[name="description"]').content = es
+    ? 'Molinex brinda a los molinos de arroz un solo lugar para revisar registros de producción, calidad, trazabilidad y mantenimiento.'
+    : 'Molinex gives rice mills one place to review production, quality, traceability and maintenance records.';
   document.querySelectorAll('.language-button').forEach(b => { const active = b.dataset.language === lang; b.classList.toggle('active', active); b.setAttribute('aria-pressed', active); });
   localStorage.setItem('molinex-language', lang);
 }
