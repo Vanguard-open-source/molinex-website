@@ -31,6 +31,7 @@ function setLanguage(lang) {
   text('#contact .eyebrow, #contact h2, .contact-form button', t.contact);
   const es = lang === 'es';
   loadPlanCatalog(lang);
+  setProductVideoLanguage(lang);
   const more = es ? ['Abrir aplicación Molinex →','Nombre completo','Correo laboral','Tamaño del molino','¿Qué te gustaría mejorar?','Formulario de demostración: conecta un backend antes de recopilar solicitudes.'] : ['Open Molinex App →','Full name','Work email','Mill size','What would you like to improve?','Demo form: connect a backend before collecting customer requests.'];
   text('.feature-card a', more[0]); text('.contact-form label', more.slice(1,5)); text('#form-status', more[5]);
   document.documentElement.lang = lang; document.title = es ? 'Molinex | Inteligencia para mejores molinos de arroz' : 'Molinex | Intelligence for better rice milling';
@@ -46,6 +47,11 @@ const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const loadPlanCatalog = MolinexPlans.create({
   document,
   apiBaseUrl: window.MOLINEX_CONFIG?.apiBaseUrl || (loopback ? 'http://127.0.0.1:8080/api/v1' : '/api/v1')
+});
+
+const setProductVideoLanguage = MolinexProductVideo.init({
+  section: document.querySelector('#about-product'),
+  videoId: window.MOLINEX_MEDIA_CONFIG?.productVideoId
 });
 
 async function loadTranslations() {
