@@ -119,3 +119,17 @@ h1,h2,h3,.brand,.button,.eyebrow,.plan-name,.audience-tag{font-family:Poppins,In
   .contact-form .button { width: 100%; }
   .team-section .section-heading { margin-bottom: 2rem; }
 }
+
+/* Anchor targets stay visible below the sticky header; keyboard controls have clear focus. */
+main > section[id], #main-content { scroll-margin-top: 6rem; }
+:is(a, button, input, textarea, select):focus-visible { outline: 3px solid #c77800; outline-offset: 4px; }
+.cta-section :is(a, button):focus-visible { outline-color: #f2b705; }
+main > section[tabindex="-1"]:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.menu-toggle, .language-button, .product-video-play, .product-video-link { min-height: 44px; }
+.menu-toggle, .language-button { min-width: 44px; }
+.product-video-link:not([hidden]) { padding-block: .6rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .button:hover { transform: none; }
+}

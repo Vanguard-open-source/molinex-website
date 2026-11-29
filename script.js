@@ -6,6 +6,14 @@ menuToggle.addEventListener('click', () => {
   menu.classList.toggle('open', !expanded);
 });
 
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    menu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  }
+});
+
 let T = {
   en: {
     product: ["About the product", "Get to know Molinex", "Molinex helps rice mills bring production, quality and maintenance records together. Compare yield and quality across lots, follow equipment service history and choose a subscription plan for your mill."],
@@ -30,6 +38,10 @@ function setLanguage(lang) {
   text('#benefits .eyebrow, #benefits h2, #benefits p:not(.eyebrow), #benefits h3, #benefits .benefit-value', t.benefits); text('#how-it-works .eyebrow, #how-it-works h2', t.process); text('#plans .eyebrow, #plans h2', t.plans);
   text('#contact .eyebrow, #contact h2, .contact-form button', t.contact);
   const es = lang === 'es';
+  document.querySelector('.skip-link').textContent = es ? 'Saltar al contenido' : 'Skip to content';
+  document.querySelector('.nav').setAttribute('aria-label', es ? 'Navegación principal' : 'Main navigation');
+  document.querySelector('.menu-toggle .sr-only').textContent = es ? 'Abrir o cerrar navegación' : 'Toggle navigation';
+  document.querySelector('.language-switcher').setAttribute('aria-label', es ? 'Selector de idioma' : 'Language selector');
   loadPlanCatalog(lang);
   setProductVideoLanguage(lang);
   text('.feature-card a', es ? 'Abrir aplicación Molinex →' : 'Open Molinex App →');
