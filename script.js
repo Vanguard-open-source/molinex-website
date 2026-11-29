@@ -32,8 +32,13 @@ let T = {
 };
 
 const text = (selector, value) => document.querySelectorAll(selector).forEach((node, i) => node.textContent = Array.isArray(value) ? value[i] ?? node.textContent : value);
+const pageText = copy => document.querySelectorAll('[data-i18n]').forEach(node => {
+  const value = copy?.[node.dataset.i18n];
+  if (typeof value === 'string') node.textContent = value;
+});
 function setLanguage(lang) {
   const t = T[lang];
+  pageText(t.page);
   text('#about-product .eyebrow, #about-product h2, #about-product .product-copy p:not(.eyebrow)', t.product);
   text('.footer-product-link', t.product[0]);
   text('.account-link', lang === 'es' ? 'Ya tengo una cuenta' : 'I already have an account');
