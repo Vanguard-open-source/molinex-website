@@ -3,3 +3,47 @@ h1,h2,h3,.brand,.button,.eyebrow,.plan-name,.audience-tag{font-family:Poppins,In
 .benefits-section{background:#fff}.benefit-grid,.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.benefit-grid article{padding:28px;border-top:3px solid var(--teal);background:var(--cream)}.benefit-value{display:block;margin-bottom:42px;color:var(--teal);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.benefit-grid h3{margin:0 0 8px;font-size:1.2rem}.benefit-grid p,.process-grid p{margin:0;color:var(--muted);font-size:.93rem}
 .process-section{background:var(--color-primary-light,#eaf4fb)}.process-intro{align-items:end;margin-bottom:54px}.process-intro>p{margin:0;color:var(--muted)}.process-grid article{padding:26px;border:1px solid var(--line);border-radius:14px;background:#fff}.process-grid span{display:block;margin-bottom:38px;color:var(--teal);font-weight:800}.process-grid h3{margin:0 0 8px;font-size:1.15rem}.plan-price{margin:18px 0 0;color:var(--ink);font-size:1.15rem;font-weight:800}.legal-content{padding:42px 0;background:#edf3f1;border-top:1px solid var(--line)}.legal-content h2{margin:0 0 8px;font-family:Poppins,Inter,sans-serif;font-size:1.35rem}.legal-content p{max-width:720px;margin:0;color:var(--muted);font-size:.9rem}
 @media(max-width:850px){.benefit-grid,.process-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.benefit-grid,.process-grid{grid-template-columns:1fr}.process-intro{gap:20px}}
+
+.product-section {
+  scroll-margin-top: 96px;
+}
+
+.product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.product-copy {
+  margin: 0;
+}
+
+.product-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--mint);
+}
+
+.product-poster {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  background: radial-gradient(ellipse at 40% 30%, var(--white), var(--mint));
+}
+
+.product-poster img {
+  display: block;
+  width: 55%;
+  max-height: 65%;
+  object-fit: contain;
+}
+
+@media (max-width: 850px) {
+  .product-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
