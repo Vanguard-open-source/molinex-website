@@ -16,7 +16,19 @@
     "Lot traceability",
     "Follow raw materials and production lots from intake through processing."
   ],
-  "audience": ["Designed around your team", "A shared view for every role."],
+  "audience": [
+    "For the people who run the mill",
+    "What each role can do in Molinex.",
+    "Administrators",
+    "Compare results across the mill.",
+    "Review production, yield and quality records together to decide which deviations need attention.",
+    "Production operators",
+    "Keep each lot’s record up to date.",
+    "Enter production figures and record issues the team needs to review.",
+    "Maintenance technicians",
+    "Review past work before the next service.",
+    "Check equipment history and record preventive maintenance and repairs."
+  ],
   "benefits": ["From data to action", "Benefits your operation can feel."],
   "process": ["How it works", "A simple path from records to recommendations."],
   "plans": ["Plans that grow with your mill", "Start with what you need today."],
