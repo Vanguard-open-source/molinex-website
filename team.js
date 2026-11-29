@@ -7,7 +7,7 @@
     "nav": "Team",
     "members": "Vanguard members",
     "videoTitle": "Meet the Vanguard team",
-    "videoDescription": "Get to know the five members and their contributions to Molinex. The team video will appear here when it is available.",
+    "videoDescription": "Get to know the five members, their contributions to Molinex and what they learned while building it.",
     "play": "Play the team video",
     "link": "Watch the team video on YouTube"
   },
@@ -18,7 +18,7 @@
     "nav": "Equipo",
     "members": "Integrantes de Vanguard",
     "videoTitle": "Conoce al equipo Vanguard",
-    "videoDescription": "Conoce a los cinco integrantes y sus aportes a Molinex. El video del equipo aparecerá aquí cuando esté disponible.",
+    "videoDescription": "Conoce a los cinco integrantes, sus aportes a Molinex y lo que aprendieron al desarrollar el proyecto.",
     "play": "Reproducir el video del equipo",
     "link": "Ver el video del equipo en YouTube"
   }
@@ -28,7 +28,7 @@
       const copy = getCopy(language) || messages[language];
       return [language, { button: copy.play, link: copy.link, title: copy.videoTitle }];
     }));
-    const setVideoLanguage = player.init({ section, videoId, labels, title, poster, showPlayer: false });
+    const setVideoLanguage = player.init({ section, videoId, labels, title, poster, showPlayer: true });
     return language => {
       const copy = getCopy(language) || messages[language === 'es' ? 'es' : 'en'];
       setVideoLanguage(language);

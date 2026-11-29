@@ -30,7 +30,7 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
     if(!file.startsWith(__dirname+sep) || !existsSync(file)) return route.fulfill({status:404,body:'Not found'});
     const types={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
     let body=readFileSync(file);
-    if(video && pathname==='/media-config.js') body=Buffer.from(body.toString().replace('teamVideoId: null',"teamVideoId: 'aB_cD-12345'"));
+    if(video && pathname==='/media-config.js') body=Buffer.from(body.toString().replace(/teamVideoId: [^,]+/,"teamVideoId: 'aB_cD-12345'"));
     return route.fulfill({body,contentType:types[extname(file)]||'application/octet-stream'});
   });
   await page.addInitScript(({language,inquiry})=>{
@@ -100,14 +100,13 @@ test('keyboard navigation closes mobile menu, focuses anchors and honors reduced
   await context.close();
 });
 
-test('valid test video starts by keyboard only and keeps the team accessible title',async()=>{
+test('team player displays immediately and keeps its accessible title through language changes',async()=>{
   const {page,context}=await pageFor({video:true,language:'es'});
-  assert.equal(await page.locator('#about-team iframe').count(),0);
-  await page.getByRole('button',{name:'Reproducir el video del equipo',exact:true}).press('Enter');
+  assert.equal(await page.locator('#about-team iframe').count(),1);
   const iframe=page.locator('#about-team iframe');
   assert.equal(await iframe.getAttribute('src'),'https://www.youtube-nocookie.com/embed/aB_cD-12345');
   assert.equal(await iframe.getAttribute('title'),'Conoce al equipo Vanguard');
-  assert.equal(await iframe.evaluate(n=>n===document.activeElement),true);
+  assert.equal(await iframe.evaluate(n=>n===document.activeElement),false);
   await page.locator('.menu-toggle').press('Enter');
   await page.getByRole('button',{name:'EN',exact:true}).click();
   assert.equal(await iframe.getAttribute('title'),'Meet the Vanguard team');
