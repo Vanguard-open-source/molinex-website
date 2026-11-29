@@ -69,6 +69,7 @@ const setProductVideoLanguage = MolinexProductVideo.init({
 
 const setTeamLanguage = MolinexTeam.init({
   section: document.querySelector('#about-team'),
+  videoId: window.MOLINEX_MEDIA_CONFIG?.teamVideoId,
   getCopy: language => T[language].team
 });
 

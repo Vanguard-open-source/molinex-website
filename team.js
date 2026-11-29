@@ -23,9 +23,15 @@
     "link": "Ver el video del equipo en YouTube"
   }
 };
-  function init({ section, getCopy = language => messages[language] }) {
+  function init({ section, videoId, player = root.MolinexProductVideo, getCopy = language => messages[language] }) {
+    const labels = Object.fromEntries(['en', 'es'].map(language => {
+      const copy = getCopy(language) || messages[language];
+      return [language, { button: copy.play, link: copy.link, title: copy.videoTitle }];
+    }));
+    const setVideoLanguage = player.init({ section, videoId, labels });
     return language => {
       const copy = getCopy(language) || messages[language === 'es' ? 'es' : 'en'];
+      setVideoLanguage(language);
       section.querySelectorAll('[data-team-copy]').forEach(node => { node.textContent = copy[node.dataset.teamCopy]; });
       section.querySelector('.team-grid').setAttribute('aria-label', copy.members);
       section.ownerDocument.querySelector('.team-nav-link').textContent = copy.nav;
