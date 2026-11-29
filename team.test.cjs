@@ -31,7 +31,7 @@ test('five exact members, local poster and team block precede contact on the hom
 });
 
 test('missing and invalid team sources remain inert through repeated language changes',()=>{
-  for(const videoId of [null,undefined,'','invalid','https://youtube.com/watch?v=aB_cD-12345','javascript:alert(1)','aB_cD-12345\n']) {
+  for(const videoId of [null,undefined,'','invalid','https://example.test/watch?v=aB_cD-12345','javascript:alert(1)','aB_cD-12345\n']) {
     const f=fixture(videoId); f.language('es'); f.language('en');
     assert.equal(f.play.hidden,true); assert.equal(f.link.hidden,true);
     assert.equal(f.play.activate,undefined); assert.deepEqual(f.frame.children,[f.poster,f.play]);

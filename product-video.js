@@ -12,39 +12,9 @@
     }
   };
 
-  function init({ section, videoId, labels = messages }) {
-    if (typeof videoId !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(videoId) || videoId.length !== 11) {
-      return () => {};
-    }
-
-    const frame = section.querySelector('.product-video-frame');
-    const play = frame.querySelector('.product-video-play');
-    const link = section.querySelector('.product-video-link');
-    let player;
-
-    function setLanguage(language) {
-      const copy = language === 'es' ? labels.es : labels.en;
-      play.textContent = copy.button;
-      link.textContent = copy.link;
-      if (player) player.title = copy.title;
-      return copy;
-    }
-
-    link.href = 'https://www.youtube.com/watch?v=' + videoId;
-    let copy = setLanguage(section.ownerDocument.documentElement.lang);
-    play.addEventListener('click', () => {
-      player = section.ownerDocument.createElement('iframe');
-      player.title = copy.title;
-      player.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
-      player.allowFullscreen = true;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.replaceChildren(player);
-      player.focus();
-    }, { once: true });
-    play.hidden = false;
-    link.hidden = false;
-
-    return language => { copy = setLanguage(language); };
+  const player = typeof module !== 'undefined' && module.exports ? require('./media.js') : root.MolinexMedia;
+  function init(options) {
+    return player.init({ ...options, labels: options.labels || messages });
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { init };

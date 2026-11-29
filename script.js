@@ -75,12 +75,16 @@ const loadPlanCatalog = MolinexPlans.create({
 
 const setProductVideoLanguage = MolinexProductVideo.init({
   section: document.querySelector('#about-product'),
-  videoId: window.MOLINEX_MEDIA_CONFIG?.productVideoId
+  videoId: window.MOLINEX_MEDIA_CONFIG?.productVideoId,
+  title: window.MOLINEX_MEDIA_CONFIG?.productTitle,
+  poster: window.MOLINEX_MEDIA_CONFIG?.productPoster
 });
 
 const setTeamLanguage = MolinexTeam.init({
   section: document.querySelector('#about-team'),
   videoId: window.MOLINEX_MEDIA_CONFIG?.teamVideoId,
+  title: window.MOLINEX_MEDIA_CONFIG?.teamTitle,
+  poster: window.MOLINEX_MEDIA_CONFIG?.teamPoster,
   getCopy: language => T[language].team
 });
 
