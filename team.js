@@ -23,12 +23,12 @@
     "link": "Ver el video del equipo en YouTube"
   }
 };
-  function init({ section, videoId, player = root.MolinexProductVideo, getCopy = language => messages[language] }) {
+  function init({ section, videoId, title, poster, player = root.MolinexProductVideo, getCopy = language => messages[language] }) {
     const labels = Object.fromEntries(['en', 'es'].map(language => {
       const copy = getCopy(language) || messages[language];
       return [language, { button: copy.play, link: copy.link, title: copy.videoTitle }];
     }));
-    const setVideoLanguage = player.init({ section, videoId, labels });
+    const setVideoLanguage = player.init({ section, videoId, labels, title, poster });
     return language => {
       const copy = getCopy(language) || messages[language === 'es' ? 'es' : 'en'];
       setVideoLanguage(language);

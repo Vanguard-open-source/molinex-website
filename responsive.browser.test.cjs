@@ -22,6 +22,8 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
     const url=new URL(route.request().url());
     if(url.hostname!=='molinex.test') return route.abort();
     if(url.pathname==='/api/v1/plans') return route.fulfill({json:[]});
+    // These cases isolate contact UI with absent/pending transport; adapter integration is checked separately.
+    if(url.pathname==='/landing-api.js') return route.fulfill({body:'/* isolated contact transport */',contentType:'application/javascript'});
     const pathname=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);
     const file=resolve(__dirname,'.'+pathname);
     if(!file.startsWith(__dirname+sep) || !existsSync(file)) return route.fulfill({status:404,body:'Not found'});
