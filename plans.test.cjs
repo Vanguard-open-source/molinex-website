@@ -13,7 +13,7 @@ function element(tag) {
   };
 }
 
-function setup(fetchImpl) {
+function setup(fetchImpl, purchaseUrl) {
   const grid = element('div');
   const status = element('p');
   const document = {
@@ -22,7 +22,7 @@ function setup(fetchImpl) {
     },
     createElement: element
   };
-  const load = create({ document, apiBaseUrl: '/api/v1/', fetchImpl });
+  const load = create({ document, apiBaseUrl: '/api/v1/', purchaseUrl, fetchImpl });
   return { load, grid, status };
 }
 
@@ -85,6 +85,28 @@ test('shows quotation and unavailable price states without substituting a price'
   assert.deepEqual(grid.children.map(card => card.children[2].textContent), [
     'Cotización para tu molino', 'Solicitar cotización', 'Precio no disponible'
   ]);
+});
+
+test('purchasable plans preserve the selected server code in the application route', async () => {
+  const purchaseUrl = code => 'https://app.molinex.test/commercial/purchase?plan=' + code;
+  const { load, grid } = setup(
+    async () => response([
+      plan({ code: 'PROFESSIONAL' }),
+      plan({ code: 'ENTERPRISE', quotationRequired: true, quotationMessage: '' }),
+    ]),
+    purchaseUrl,
+  );
+  await load('en');
+  const purchase = grid.children[0].children.at(-1);
+  const quotation = grid.children[1].children.at(-1);
+  assert.equal(
+    purchase.href,
+    'https://app.molinex.test/commercial/purchase?plan=PROFESSIONAL',
+  );
+  assert.equal(purchase.textContent, 'Choose plan');
+  assert.equal(purchase.target, '_blank');
+  assert.equal(quotation.href, '#contact');
+  assert.equal(quotation.textContent, 'Request a quote');
 });
 
 test('clears previously loaded prices on HTTP error and handles an empty catalog', async () => {
