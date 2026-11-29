@@ -28,7 +28,7 @@
       const copy = getCopy(language) || messages[language];
       return [language, { button: copy.play, link: copy.link, title: copy.videoTitle }];
     }));
-    const setVideoLanguage = player.init({ section, videoId, labels, title, poster });
+    const setVideoLanguage = player.init({ section, videoId, labels, title, poster, showPlayer: false });
     return language => {
       const copy = getCopy(language) || messages[language === 'es' ? 'es' : 'en'];
       setVideoLanguage(language);
