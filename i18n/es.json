@@ -29,7 +29,20 @@
     "Consulta los trabajos previos antes del próximo servicio.",
     "Revisa el historial de los equipos y registra el mantenimiento preventivo y las reparaciones."
   ],
-  "benefits": ["De los datos a la acción", "Beneficios que tu operación puede sentir."],
+  "benefits": [
+    "De los registros a las decisiones",
+    "Usa los registros del molino para decidir qué revisar primero.",
+    "Compara los registros de producción, calidad y mantenimiento para orientar los próximos pasos del equipo.",
+    "Rendimiento y merma",
+    "Investiga cambios entre lotes.",
+    "Compara el rendimiento de molienda, la merma y el arroz quebrado para identificar qué lotes requieren revisión.",
+    "Planificación del mantenimiento",
+    "Usa el historial de servicio para planificar inspecciones.",
+    "Consulta reparaciones y trabajos preventivos anteriores para decidir qué inspeccionar después.",
+    "Registros compartidos",
+    "Coordina el seguimiento entre roles.",
+    "Administradores, operadores y técnicos pueden consultar los mismos registros al revisar una incidencia."
+  ],
   "process": ["Cómo funciona", "Un camino simple de los registros a las recomendaciones."],
   "plans": ["Planes que crecen con tu molino", "Comienza con lo que necesitas hoy."],
   "contact": ["¿Listo para mejorar tu operación?", "Encontremos el punto de partida ideal para tu molino.", "Solicitar información"],

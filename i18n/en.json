@@ -29,7 +29,20 @@
     "Review past work before the next service.",
     "Check equipment history and record preventive maintenance and repairs."
   ],
-  "benefits": ["From data to action", "Benefits your operation can feel."],
+  "benefits": [
+    "From records to decisions",
+    "Use mill records to decide what to review first.",
+    "Compare production, quality and maintenance records to guide the team’s next steps.",
+    "Yield and losses",
+    "Investigate changes between lots.",
+    "Compare milling yield, losses and broken rice to identify lots that need review.",
+    "Maintenance planning",
+    "Use service history to plan inspections.",
+    "Review past repairs and preventive work when deciding what to inspect next.",
+    "Shared records",
+    "Coordinate follow-up across roles.",
+    "Administrators, operators and technicians can refer to the same records when discussing an issue."
+  ],
   "process": ["How it works", "A simple path from records to recommendations."],
   "plans": ["Plans that grow with your mill", "Start with what you need today."],
   "contact": ["Ready to improve your operation?", "Let’s find the right starting point for your mill.", "Request information"],
