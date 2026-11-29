@@ -4,14 +4,20 @@
       locale: 'en-US',
       periods: { MONTHLY: 'per month', YEARLY: 'per year' },
       loading: 'Loading current plans…',
-      unavailable: 'Current plans are unavailable.',
+      unavailable: 'Could not load plans. Try again later or contact us.',
+      empty: 'There are no plans available right now.',
+      priceUnavailable: 'Price unavailable',
+      quotation: 'Request a quote',
       contact: 'Contact us'
     },
     es: {
       locale: 'es-PE',
       periods: { MONTHLY: 'al mes', YEARLY: 'al año' },
       loading: 'Consultando los planes vigentes…',
-      unavailable: 'Los planes vigentes no están disponibles.',
+      unavailable: 'No se pudieron cargar los planes. Inténtalo más tarde o contáctanos.',
+      empty: 'No hay planes disponibles por el momento.',
+      priceUnavailable: 'Precio no disponible',
+      quotation: 'Solicitar cotización',
       contact: 'Contáctanos'
     }
   };
@@ -41,17 +47,31 @@
     }
 
     function createCard(plan, copy) {
-      const price = plan.quotationRequired ? null : displayPrice(plan.price, copy);
+      const price = plan.quotationRequired
+        ? (typeof plan.quotationMessage === 'string' && plan.quotationMessage.trim()) || copy.quotation
+        : displayPrice(plan.price, copy) ?? copy.priceUnavailable;
       const card = element('article', 'plan-card', '');
       card.dataset.planCode = plan.code;
-      const contact = element('a', 'button button-outline', copy.contact);
-      contact.href = '#contact';
+      card.classList.toggle('popular', plan.code === 'PROFESSIONAL');
       card.append(
         element('h3', 'plan-name', plan.name),
         element('p', 'plan-description', plan.description),
-        element('p', 'plan-price', price ?? copy.unavailable),
-        contact
+        element('p', 'plan-price', price)
       );
+
+      const features = Array.isArray(plan.features) ? plan.features : [];
+      const included = features.filter(feature =>
+        feature?.included === true && typeof feature.label === 'string' && feature.label.trim()
+      );
+      if (included.length) {
+        const list = document.createElement('ul');
+        list.append(...included.map(feature => element('li', '', feature.label)));
+        card.append(list);
+      }
+
+      const contact = element('a', 'button button-outline', copy.contact);
+      contact.href = '#contact';
+      card.append(contact);
       return card;
     }
 
@@ -70,8 +90,18 @@
         if (!response.ok) throw new Error('Catalog request failed');
         const plans = await response.json();
         if (request !== currentRequest) return;
-        if (!Array.isArray(plans) || plans.length === 0) throw new Error('Invalid catalog');
-        const cards = plans.map(plan => createCard(plan, copy));
+        if (!Array.isArray(plans)) throw new Error('Invalid catalog');
+        if (plans.length === 0) {
+          status.textContent = copy.empty;
+          return;
+        }
+        const cards = plans.map(plan => {
+          if (typeof plan?.code !== 'string' || !plan.code || typeof plan.name !== 'string' ||
+              typeof plan.description !== 'string') {
+            throw new Error('Invalid plan');
+          }
+          return createCard(plan, copy);
+        });
         grid.replaceChildren(...cards);
         status.textContent = '';
       } catch {
