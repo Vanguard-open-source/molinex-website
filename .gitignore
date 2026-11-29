@@ -5,6 +5,10 @@
 # Local IDE settings
 .idea/
 
+# Installed dependencies and generated browser evidence
+node_modules/
+test-results/
+evidence/
+
 # Local analysis artifacts
 graphify-out/
-package-lock.json
