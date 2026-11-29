@@ -75,7 +75,8 @@ const contactExperience = MolinexContact.init({
 });
 const loadPlanCatalog = MolinexPlans.create({
   document,
-  apiBaseUrl: window.MOLINEX_CONFIG.apiBaseUrl
+  apiBaseUrl: window.MOLINEX_CONFIG.apiBaseUrl,
+  purchaseUrl: applicationEntry.purchaseUrl
 });
 
 const setProductVideoLanguage = MolinexProductVideo.init({

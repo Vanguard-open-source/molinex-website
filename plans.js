@@ -8,6 +8,7 @@
       empty: 'There are no plans available right now.',
       priceUnavailable: 'Price unavailable',
       quotation: 'Request a quote',
+      choose: 'Choose plan',
       contact: 'Contact us'
     },
     es: {
@@ -18,6 +19,7 @@
       empty: 'No hay planes disponibles por el momento.',
       priceUnavailable: 'Precio no disponible',
       quotation: 'Solicitar cotización',
+      choose: 'Elegir plan',
       contact: 'Contáctanos'
     }
   };
@@ -34,7 +36,7 @@
     return amount + ' ' + copy.periods[price.billingPeriod];
   }
 
-  function create({ document, apiBaseUrl, fetchImpl = root.fetch }) {
+  function create({ document, apiBaseUrl, purchaseUrl, fetchImpl = root.fetch }) {
     const grid = document.querySelector('#plans-catalog');
     const status = document.querySelector('#plans-status');
     let currentRequest = 0;
@@ -47,9 +49,10 @@
     }
 
     function createCard(plan, copy) {
+      const formattedPrice = displayPrice(plan.price, copy);
       const price = plan.quotationRequired
         ? (typeof plan.quotationMessage === 'string' && plan.quotationMessage.trim()) || copy.quotation
-        : displayPrice(plan.price, copy) ?? copy.priceUnavailable;
+        : formattedPrice ?? copy.priceUnavailable;
       const card = element('article', 'plan-card', '');
       card.dataset.planCode = plan.code;
       card.classList.toggle('popular', plan.code === 'PROFESSIONAL');
@@ -69,9 +72,21 @@
         card.append(list);
       }
 
-      const contact = element('a', 'button button-outline', copy.contact);
-      contact.href = '#contact';
-      card.append(contact);
+      const destination =
+        !plan.quotationRequired && formattedPrice && typeof purchaseUrl === 'function'
+          ? purchaseUrl(plan.code)
+          : null;
+      const action = element(
+        'a',
+        'button button-outline',
+        destination ? copy.choose : plan.quotationRequired ? copy.quotation : copy.contact
+      );
+      action.href = destination || '#contact';
+      if (destination) {
+        action.target = '_blank';
+        action.rel = 'noopener';
+      }
+      card.append(action);
       return card;
     }
 
