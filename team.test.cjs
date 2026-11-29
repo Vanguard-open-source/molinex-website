@@ -27,7 +27,7 @@ test('five exact members, local poster and team block precede contact on the hom
   assert.ok(existsSync(join(__dirname,team.match(/<img src="([^"]+)"/)[1])));
   assert.match(team,/<button[^>]*type="button" hidden>/);
   assert.doesNotMatch(team,/<iframe/);
-  assert.match(readFileSync(join(__dirname,'media-config.js'),'utf8'),/teamVideoId: null/);
+  assert.match(readFileSync(join(__dirname,'media-config.js'),'utf8'),/teamVideoId: 'https:\/\/youtu\.be\/TSdG_-Hh3wQ'/);
 });
 
 test('missing and invalid team sources remain inert through repeated language changes',()=>{
@@ -38,14 +38,14 @@ test('missing and invalid team sources remain inert through repeated language ch
   }
 });
 
-test('native button activation loads a privacy embed with team labels and transfers focus',()=>{
+test('team video displays immediately with localized labels and without moving focus',()=>{
   const f=fixture('aB_cD-12345');
   f.language('es'); assert.equal(f.nav.textContent,'Equipo');
   assert.equal(f.play.textContent,'Reproducir el video del equipo');
   assert.equal(f.roster['aria-label'],'Integrantes de Vanguard');
-  f.play.activate();
+  assert.equal(f.play.hidden,true);
   const [iframe]=f.frame.children;
-  assert.equal(iframe.title,'Conoce al equipo Vanguard'); assert.equal(iframe.focused,true);
+  assert.equal(iframe.title,'Conoce al equipo Vanguard'); assert.equal(iframe.focused,undefined);
   assert.equal(iframe.src,'https://www.youtube-nocookie.com/embed/aB_cD-12345');
   assert.equal(iframe.allowFullscreen,true); assert.ok(!iframe.src.includes('autoplay'));
   f.language('en'); assert.equal(iframe.title,'Meet the Vanguard team');

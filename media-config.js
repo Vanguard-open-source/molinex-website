@@ -3,7 +3,7 @@
 // Leave null until the team supplies the definitive video; never use a placeholder.
 window.MOLINEX_MEDIA_CONFIG = {
   productVideoId: 'https://youtu.be/2xwqsVhfKFI',
-  teamVideoId: null,
+  teamVideoId: 'https://youtu.be/TSdG_-Hh3wQ',
   productTitle: null,
   teamTitle: null,
   productPoster: null,
