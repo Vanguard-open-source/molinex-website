@@ -133,3 +133,7 @@ main > section[tabindex="-1"]:focus-visible { outline: 3px solid var(--teal); ou
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .button:hover { transform: none; }
 }
+.account-entry {
+  margin-top: 1.5rem;
+  text-align: center;
+}

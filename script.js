@@ -1,5 +1,9 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('#main-menu');
+const applicationEntry = MolinexAppLinks.init({
+  document,
+  appBaseUrl: window.MOLINEX_CONFIG.appBaseUrl
+});
 menuToggle.addEventListener('click', () => {
   const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-expanded', String(!expanded));
@@ -32,6 +36,7 @@ function setLanguage(lang) {
   const t = T[lang];
   text('#about-product .eyebrow, #about-product h2, #about-product .product-copy p:not(.eyebrow)', t.product);
   text('.footer-product-link', t.product[0]);
+  text('.account-link', lang === 'es' ? 'Ya tengo una cuenta' : 'I already have an account');
   text('.nav-links > a:not(.button):not(.team-nav-link)', t.nav); text('.nav-links .button:not(.app-link)', t.contact[2]); text('.app-link', lang === 'es' ? 'Abrir aplicación Molinex' : 'Open Molinex App'); text('.hero .eyebrow, .hero h1, .hero-text, .hero-actions .button-accent, .hero-actions .button-secondary', t.hero);
   text('.trust-row span', t.trust); text('#solution .eyebrow, #solution h2, .challenge-grid h3', t.challenge);
   text('#features .eyebrow, #features h2, #features p:not(.eyebrow), #features h3', t.feature); text('#audiences .eyebrow, #audiences h2, #audiences p:not(.eyebrow), #audiences h3, #audiences .audience-tag', t.audience);
