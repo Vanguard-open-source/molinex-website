@@ -64,25 +64,25 @@ test('missing or invalid YouTube IDs leave the poster visible and links inactive
   }
 });
 
-test('valid IDs enable accessible controls and create the private embed only on activation', () => {
+test('valid product IDs show the embedded player immediately without moving focus', () => {
   const videoId = 'aB_cD-12345';
   const { section, frame, poster, play, link } = fixture();
   const setLanguage = init({ section, videoId });
-  assert.deepEqual(frame.children, [poster, play]);
-  assert.equal(play.hidden, false);
+  assert.equal(frame.children.length, 1);
+  assert.equal(play.hidden, true);
   assert.equal(link.hidden, false);
   assert.equal(link.href, 'https://www.youtube.com/watch?v=' + videoId);
   setLanguage('es');
   assert.equal(play.textContent, 'Reproducir el video del producto');
   assert.equal(link.textContent, 'Ver el video del producto en YouTube');
 
-  play.activate();
   const [player] = frame.children;
   assert.equal(player.tag, 'iframe');
   assert.equal(player.src, 'https://www.youtube-nocookie.com/embed/' + videoId);
   assert.equal(player.title, 'Sobre el producto Molinex');
   assert.equal(player.allowFullscreen, true);
-  assert.equal(player.focused, true);
+  assert.equal(player.focused, undefined);
+  assert.doesNotMatch(player.src + player.allow, /autoplay/);
 
   setLanguage('en');
   assert.equal(frame.children[0], player);

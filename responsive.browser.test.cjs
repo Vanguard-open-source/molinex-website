@@ -20,6 +20,7 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
   const errors=[]; page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/*', async route => {
     const url=new URL(route.request().url());
+    if(url.hostname==='www.youtube-nocookie.com') return route.fulfill({body:'<html><title>Test player</title></html>',contentType:'text/html'});
     if(url.hostname!=='molinex.test') return route.abort();
     if(url.pathname==='/api/v1/plans') return route.fulfill({json:[]});
     // These cases isolate contact UI with absent/pending transport; adapter integration is checked separately.
@@ -33,6 +34,7 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
     return route.fulfill({body,contentType:types[extname(file)]||'application/octet-stream'});
   });
   await page.addInitScript(({language,inquiry})=>{
+    if(location.hostname!=='molinex.test')return;
     localStorage.setItem('molinex-language',language);
     if(inquiry) window.MolinexLandingApi={create(){return {submitInquiry(){return new Promise(resolve=>{window.confirmTestInquiry=()=>resolve({id:1});});}};}};
   },{language,inquiry});
@@ -66,7 +68,7 @@ test('360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:
       assert.ok(frame.left>=0 && frame.right<=width);
     }
     for(const field of layout.fields) { assert.ok(field.width>200 && field.width<width); assert.ok(parseFloat(field.font)>=16); }
-    assert.equal(await page.locator('iframe').count(),0);
+    assert.equal(await page.locator('#about-product iframe').count(),1);
     assert.equal(await page.locator('#about-team .product-video-play').isVisible(),false);
     if(process.env.MOLINEX_EVIDENCE_DIR) {
       mkdirSync(process.env.MOLINEX_EVIDENCE_DIR,{recursive:true});
@@ -100,7 +102,7 @@ test('keyboard navigation closes mobile menu, focuses anchors and honors reduced
 
 test('valid test video starts by keyboard only and keeps the team accessible title',async()=>{
   const {page,context}=await pageFor({video:true,language:'es'});
-  assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(await page.locator('#about-team iframe').count(),0);
   await page.getByRole('button',{name:'Reproducir el video del equipo',exact:true}).press('Enter');
   const iframe=page.locator('#about-team iframe');
   assert.equal(await iframe.getAttribute('src'),'https://www.youtube-nocookie.com/embed/aB_cD-12345');

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { readFileSync, existsSync } = require('node:fs');
 const { resolve, extname, sep } = require('node:path');
 const { chromium } = require('playwright');
-test('shared players keep posters inert and load only after Enter or Space without page errors', async () => {
+test('product embeds directly while team waits for keyboard activation without page errors', async () => {
   const browser = await chromium.launch({
     headless: true,
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
@@ -34,18 +34,18 @@ test('shared players keep posters inert and load only after Enter or Space witho
       });
       await page.goto('https://molinex.test/');
       await page.waitForFunction(()=>document.querySelector('#form-status').dataset.state==='idle');
-      assert.equal(await page.locator('iframe').count(),0);
-      assert.equal(embeds.length,0);
+      assert.equal(await page.locator('iframe').count(),withIds ? 1 : 0);
+      assert.equal(embeds.length,withIds ? 1 : 0);
       for(const [section,key] of [['about-product','Enter'],['about-team','Space']]) {
         const button=page.locator('#'+section+' .product-video-play');
-        assert.equal(await button.isVisible(),withIds);
+        assert.equal(await button.isVisible(),withIds && section==='about-team');
         if(!withIds)continue;
-        await button.focus(); await page.keyboard.press(key);
+        if(section==='about-team') {await button.focus(); await page.keyboard.press(key);}
         const frame=page.locator('#'+section+' iframe');
         assert.equal(await frame.getAttribute('src'),'https://www.youtube-nocookie.com/embed/aB_cD-12345');
         assert.ok(await frame.getAttribute('title'));
         assert.equal(await frame.getAttribute('allowfullscreen'),'');
-        assert.equal(await frame.evaluate(n=>n===document.activeElement),true);
+        assert.equal(await frame.evaluate(n=>n===document.activeElement),section==='about-team');
         const ratio=await frame.evaluate(n=>n.getBoundingClientRect().width/n.getBoundingClientRect().height);
         assert.ok(Math.abs(ratio-16/9)<.03);
         assert.doesNotMatch(await frame.getAttribute('src'),/autoplay/);

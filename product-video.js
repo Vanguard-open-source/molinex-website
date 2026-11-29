@@ -14,7 +14,7 @@
 
   const player = typeof module !== 'undefined' && module.exports ? require('./media.js') : root.MolinexMedia;
   function init(options) {
-    return player.init({ ...options, labels: options.labels || messages });
+    return player.init({ showPlayer: true, ...options, labels: options.labels || messages });
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { init };

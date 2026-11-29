@@ -31,7 +31,7 @@
       !value.split('/').includes('..') ? value : null;
   }
 
-  function init({ section, videoId, labels = defaultLabels, title, poster } = {}) {
+  function init({ section, videoId, labels = defaultLabels, title, poster, showPlayer = false } = {}) {
     if (!section) return () => {};
     const safePoster = localPoster(poster);
     if (safePoster) {
@@ -61,7 +61,7 @@
     }
     link.href = 'https://www.youtube.com/watch?v=' + id;
     setLanguage(section.ownerDocument.documentElement.lang);
-    play.addEventListener('click', () => {
+    function mountPlayer(focus = false) {
       if (player) return;
       player = section.ownerDocument.createElement('iframe');
       player.title = copy.title;
@@ -72,9 +72,11 @@
 
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.replaceChildren(player);
-      player.focus();
-    }, { once: true });
-    play.hidden = false;
+      if (focus) player.focus();
+    }
+    if (showPlayer) mountPlayer();
+    else play.addEventListener('click', () => mountPlayer(true), { once: true });
+    play.hidden = showPlayer;
     link.hidden = false;
     return setLanguage;
   }
