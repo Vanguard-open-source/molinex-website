@@ -1,127 +1,57 @@
 (function (root) {
-  const messages = {
+  // Informational content, aligned with the Open Source plan catalog.
+  // Prices and contracting are confirmed only in the Molinex application.
+  const catalog = {
     en: {
-      locale: 'en-US',
-      periods: { MONTHLY: 'per month', YEARLY: 'per year' },
-      loading: 'Loading current plans…',
-      unavailable: 'Could not load plans. Try again later or contact us.',
-      empty: 'There are no plans available right now.',
-      priceUnavailable: 'Price unavailable',
-      quotation: 'Request a quote',
-      choose: 'Choose plan',
-      contact: 'Contact us'
+      action: 'View plans in the application',
+      note: 'Compare the included features here. Check current prices and subscribe in the Molinex application.',
+      plans: [
+        { code: 'BASIC', name: 'Basic', description: 'Essential tools for mills starting to organize their operations.', features: ['Operational dashboard', 'Production records', 'Basic quality indicators'] },
+        { code: 'PROFESSIONAL', name: 'Professional', description: 'More visibility and control for growing teams.', features: ['Everything in Basic', 'Lot traceability', 'Maintenance management', 'Alerts and recommendations'] },
+        { code: 'ENTERPRISE', name: 'Enterprise', description: 'A broader view for complex operations and multiple teams.', features: ['Everything in Professional', 'Advanced reports', 'Operational trends', 'Scalable support'] }
+      ]
     },
     es: {
-      locale: 'es-PE',
-      periods: { MONTHLY: 'al mes', YEARLY: 'al año' },
-      loading: 'Consultando los planes vigentes…',
-      unavailable: 'No se pudieron cargar los planes. Inténtalo más tarde o contáctanos.',
-      empty: 'No hay planes disponibles por el momento.',
-      priceUnavailable: 'Precio no disponible',
-      quotation: 'Solicitar cotización',
-      choose: 'Elegir plan',
-      contact: 'Contáctanos'
+      action: 'Ver planes en la aplicación',
+      note: 'Compara aquí las prestaciones incluidas. Consulta los precios vigentes y contrata en la aplicación Molinex.',
+      plans: [
+        { code: 'BASIC', name: 'Básico', description: 'Herramientas esenciales para molinos que empiezan a organizar su operación.', features: ['Panel operativo', 'Registros de producción', 'Indicadores básicos de calidad'] },
+        { code: 'PROFESSIONAL', name: 'Profesional', description: 'Mayor visibilidad y control para equipos en crecimiento.', features: ['Todo lo incluido en Básico', 'Trazabilidad de lotes', 'Gestión de mantenimiento', 'Alertas y recomendaciones'] },
+        { code: 'ENTERPRISE', name: 'Empresarial', description: 'Una visión más amplia para operaciones complejas y varios equipos.', features: ['Todo lo incluido en Profesional', 'Reportes avanzados', 'Tendencias operativas', 'Soporte escalable'] }
+      ]
     }
   };
 
-  function displayPrice(price, copy) {
-    if (!price || !Number.isFinite(price.amount) || price.amount < 0 ||
-        !/^[A-Z]{3}$/.test(price.currency) || !Object.hasOwn(copy.periods, price.billingPeriod)) {
-      return null;
-    }
-    const amount = new Intl.NumberFormat(copy.locale, {
-      style: 'currency',
-      currency: price.currency
-    }).format(price.amount);
-    return amount + ' ' + copy.periods[price.billingPeriod];
-  }
-
-  function create({ document, apiBaseUrl, purchaseUrl, fetchImpl = root.fetch }) {
+  function create({ document, plansUrl }) {
     const grid = document.querySelector('#plans-catalog');
-    const status = document.querySelector('#plans-status');
-    let currentRequest = 0;
-
+    const note = document.querySelector('#plans-status');
     function element(tag, className, text) {
       const node = document.createElement(tag);
       node.className = className;
       node.textContent = text;
       return node;
     }
-
-    function createCard(plan, copy) {
-      const formattedPrice = displayPrice(plan.price, copy);
-      const price = plan.quotationRequired
-        ? (typeof plan.quotationMessage === 'string' && plan.quotationMessage.trim()) || copy.quotation
-        : formattedPrice ?? copy.priceUnavailable;
-      const card = element('article', 'plan-card', '');
-      card.dataset.planCode = plan.code;
-      card.classList.toggle('popular', plan.code === 'PROFESSIONAL');
-      card.append(
-        element('h3', 'plan-name', plan.name),
-        element('p', 'plan-description', plan.description),
-        element('p', 'plan-price', price)
-      );
-
-      const features = Array.isArray(plan.features) ? plan.features : [];
-      const included = features.filter(feature =>
-        feature?.included === true && typeof feature.label === 'string' && feature.label.trim()
-      );
-      if (included.length) {
-        const list = document.createElement('ul');
-        list.append(...included.map(feature => element('li', '', feature.label)));
-        card.append(list);
-      }
-
-      const destination =
-        !plan.quotationRequired && formattedPrice && typeof purchaseUrl === 'function'
-          ? purchaseUrl(plan.code)
-          : null;
-      const action = element(
-        'a',
-        'button button-outline',
-        destination ? copy.choose : plan.quotationRequired ? copy.quotation : copy.contact
-      );
-      action.href = destination || '#contact';
-      if (destination) {
-        action.target = '_blank';
-        action.rel = 'noopener';
-      }
-      card.append(action);
-      return card;
-    }
-
-    return async function load(language) {
-      const lang = language === 'es' ? 'es' : 'en';
-      const copy = messages[lang];
-      const request = ++currentRequest;
-      grid.replaceChildren();
-      status.textContent = copy.loading;
-      try {
-        const response = await fetchImpl(apiBaseUrl.replace(/\/$/, '') + '/plans', {
-          headers: { Accept: 'application/json', 'Accept-Language': lang },
-          credentials: 'omit',
-          signal: AbortSignal.timeout(10000)
-        });
-        if (!response.ok) throw new Error('Catalog request failed');
-        const plans = await response.json();
-        if (request !== currentRequest) return;
-        if (!Array.isArray(plans)) throw new Error('Invalid catalog');
-        if (plans.length === 0) {
-          status.textContent = copy.empty;
-          return;
+    return function render(language) {
+      const copy = catalog[language === 'es' ? 'es' : 'en'];
+      const cards = copy.plans.map(plan => {
+        const card = element('article', 'plan-card', '');
+        card.dataset.planCode = plan.code;
+        card.classList.toggle('popular', plan.code === 'PROFESSIONAL');
+        const features = document.createElement('ul');
+        features.append(...plan.features.map(label => element('li', '', label)));
+        card.append(element('h3', 'plan-name', plan.name), element('p', 'plan-description', plan.description), features);
+        // The application route is validated by MolinexAppLinks at startup.
+        if (plansUrl) {
+          const action = element('a', 'button button-outline', copy.action);
+          action.href = plansUrl;
+          action.target = '_blank';
+          action.rel = 'noopener noreferrer';
+          card.append(action);
         }
-        const cards = plans.map(plan => {
-          if (typeof plan?.code !== 'string' || !plan.code || typeof plan.name !== 'string' ||
-              typeof plan.description !== 'string') {
-            throw new Error('Invalid plan');
-          }
-          return createCard(plan, copy);
-        });
-        grid.replaceChildren(...cards);
-        status.textContent = '';
-      } catch {
-        if (request === currentRequest) status.textContent = copy.unavailable;
-      }
+        return card;
+      });
+      grid.replaceChildren(...cards);
+      note.textContent = copy.note;
     };
   }
 

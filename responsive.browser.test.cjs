@@ -18,11 +18,13 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
   const context=await browser.newContext({viewport:{width,height:900}, reducedMotion:'reduce'});
   const page=await context.newPage();
   const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+  const planRequests=[];
+  page.on('request', request => { if(new URL(request.url()).pathname==='/api/v1/plans') planRequests.push(request.url()); });
   await page.route('**/*', async route => {
     const url=new URL(route.request().url());
     if(url.hostname==='www.youtube-nocookie.com') return route.fulfill({body:'<html><title>Test player</title></html>',contentType:'text/html'});
     if(url.hostname!=='molinex.test') return route.abort();
-    if(url.pathname==='/api/v1/plans') return route.fulfill({json:[]});
+    if(url.pathname==='/api/v1/plans') return route.abort();
     // These cases isolate contact UI with absent/pending transport; adapter integration is checked separately.
     if(url.pathname==='/landing-api.js') return route.fulfill({body:'/* isolated contact transport */',contentType:'application/javascript'});
     const pathname=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);
@@ -40,12 +42,12 @@ async function pageFor({ width=360, language='en', video=false, inquiry=false }=
   },{language,inquiry});
   await page.goto('http://molinex.test/');
   await page.waitForFunction(language=>document.documentElement.lang===language && document.querySelector('#form-status').dataset.state==='idle',language);
-  return {page,context,errors};
+  return {page,context,errors,planRequests};
 }
 
 test('360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:9 videos',async()=>{
   for(const width of [360,768,1440]) for(const language of ['en','es']) {
-    const {page,context,errors}=await pageFor({width,language});
+    const {page,context,errors,planRequests}=await pageFor({width,language});
     for(const img of await page.locator('img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(n=>n.decode()); }
     const layout=await page.evaluate(()=>({
       viewport:innerWidth, scroll:document.documentElement.scrollWidth,
@@ -56,6 +58,10 @@ test('360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:
     }));
     assert.ok(layout.scroll<=width,JSON.stringify({width,language,...layout}));
     assert.equal(layout.members,5); assert.deepEqual(layout.broken,[]); assert.deepEqual(errors,[]);
+    assert.deepEqual(planRequests,[]);
+    assert.equal(await page.locator('#plans-catalog .plan-card').count(),3);
+    assert.equal(await page.locator('#plans .account-link').count(),0);
+    assert.match(await page.locator('#plans-status').textContent(),language==='es'?/precios vigentes/:/current prices/);
     assert.equal(await page.locator('.product-nav-link').textContent(),language==='es'?'Producto':'Product');
     assert.equal(await page.locator('.hero-actions .button-secondary').getAttribute('href'),'#about-product');
     const overview = page.locator('.homepage-overview-links a');

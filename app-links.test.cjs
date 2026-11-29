@@ -56,5 +56,5 @@ test('invalid plan codes and unavailable public configuration cannot create unsa
     html,
     /class="[^"]*app-link[^"]*"[^>]+href="https:\/\/lemon-meadow-06ea8a41e\.1\.azurestaticapps\.net\/"/,
   );
-  assert.match(html, /class="account-link"[^>]+\/iam\/sign-in/);
+  assert.doesNotMatch(html, /class="account-link"/);
 });
