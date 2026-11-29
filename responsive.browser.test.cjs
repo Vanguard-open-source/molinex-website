@@ -54,6 +54,12 @@ test('360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:
     }));
     assert.ok(layout.scroll<=width,JSON.stringify({width,language,...layout}));
     assert.equal(layout.members,5); assert.deepEqual(layout.broken,[]); assert.deepEqual(errors,[]);
+    assert.equal(await page.locator('.product-nav-link').textContent(),language==='es'?'Producto':'Product');
+    assert.equal(await page.locator('.hero-actions .button-secondary').getAttribute('href'),'#about-product');
+    const overview = page.locator('.homepage-overview-links a');
+    assert.deepEqual(await overview.evaluateAll(links=>links.map(link=>link.getAttribute('href'))),['#about-product','#about-team','#plans']);
+    assert.equal(await overview.nth(2).locator('strong').textContent(),language==='es'?'Planes de suscripción':'Subscription plans');
+    for (const link of await overview.all()) assert.equal(await link.isVisible(),true);
     assert.equal(layout.frames.length,2);
     for(const frame of layout.frames) {
       assert.ok(Math.abs(frame.width/frame.height-16/9)<.03);
@@ -64,6 +70,7 @@ test('360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:
     assert.equal(await page.locator('#about-team .product-video-play').isVisible(),false);
     if(process.env.MOLINEX_EVIDENCE_DIR) {
       mkdirSync(process.env.MOLINEX_EVIDENCE_DIR,{recursive:true});
+      await page.locator('.homepage-overview').screenshot({path:resolve(process.env.MOLINEX_EVIDENCE_DIR,`homepage-links-${width}-${language}.png`)});
       for(const [id,name] of [['about-team','team'],['contact','contact'],['about-product','product']]) {
         await page.locator('#'+id).screenshot({style:' .site-header { visibility: hidden !important; } ',path:resolve(process.env.MOLINEX_EVIDENCE_DIR,`${name}-${width}-${language}.png`)});
       }

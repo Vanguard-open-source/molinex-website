@@ -143,3 +143,12 @@ main > section[tabindex="-1"]:focus-visible { outline: 3px solid var(--teal); ou
   line-height: 1.45;
   margin: 1rem 0 0;
 }
+
+.homepage-overview { padding-block: 1.5rem; }
+.homepage-overview-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.homepage-overview-links a { display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--white); text-decoration: none; }
+.homepage-overview-links a:hover { border-color: var(--teal); }
+.homepage-overview-links strong { color: var(--teal); }
+.homepage-overview-links span { color: var(--muted); font-size: .9rem; }
+@media (min-width: 1181px) { .nav-links { gap: 16px; } }
+@media (max-width: 650px) { .homepage-overview-links { grid-template-columns: minmax(0, 1fr); } }

@@ -115,7 +115,14 @@
     "footer.languages": "English · Spanish",
     "legal.terms-title": "Terms and conditions",
     "legal.terms-description": "This public landing presents Molinex as an academic project. Payments, subscriptions and account or mill registration occur only in the Molinex application. Product availability and plan conditions remain subject to validation.",
-    "legal.privacy-title": "Privacy policy"
+    "legal.privacy-title": "Privacy policy",
+    "home.explore": "Explore Molinex",
+    "home.product": "Product",
+    "home.product-description": "Discover what Molinex can do for your mill.",
+    "home.team": "Vanguard team",
+    "home.team-description": "Meet the five people behind Molinex.",
+    "home.plans": "Subscription plans",
+    "home.plans-description": "Compare the options for your operation."
   },
   "contactExperience": {
     "intro": "Tell us about your mill and the challenges you want to solve.",
