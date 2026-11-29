@@ -109,3 +109,6 @@ Before proposing a release:
 6. Confirm product and team posters remain inert while video sources are empty.
 
 Release creation, `main` updates and deployment remain separate team-approved steps.
+
+The latest executed checks and remaining release conditions are recorded in
+[`docs/release-acceptance.md`](docs/release-acceptance.md).
