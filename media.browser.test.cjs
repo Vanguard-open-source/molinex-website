@@ -5,7 +5,12 @@ const { readFileSync, existsSync } = require('node:fs');
 const { resolve, extname, sep } = require('node:path');
 const { chromium } = require('playwright');
 test('shared players keep posters inert and load only after Enter or Space without page errors', async () => {
-  const browser = await chromium.launch({headless:true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH }
+      : { channel: 'chrome' })
+  });
   try {
     for (const withIds of [false,true]) {
       const page = await browser.newPage({viewport:{width:360,height:900}});

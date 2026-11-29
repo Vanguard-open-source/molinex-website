@@ -24,7 +24,6 @@ Prerequisites:
 
 - Git.
 - Node.js 22 or newer for the verification suite.
-- Python 3 for the zero-configuration static preview.
 - The Molinex Java backend when testing real plans or inquiries.
 - The Angular web application when checking the visitor handoff.
 
@@ -40,11 +39,14 @@ Start the backend with its local `dev` profile and database configuration, then 
 application on port 4200. From this repository, serve the landing:
 
 ```powershell
-python -m http.server 5500 --bind 127.0.0.1
+npm run preview
 ```
 
 Open `http://127.0.0.1:5500`. When the landing runs on a loopback host, `config.js` automatically
 uses the local API and application addresses shown above.
+
+If port 5500 is unavailable, set `MOLINEX_LANDING_PORT` before starting the preview. The server
+does not consume the generic `PORT` variable used by the backend or Angular tooling.
 
 ## Real API contract
 
@@ -70,6 +72,29 @@ links. Without an approved source, each section displays its local poster and no
 When links are available, provide only an approved 11-character YouTube ID or supported HTTPS
 YouTube URL. Playback uses `youtube-nocookie.com`, starts only after visitor action and does not
 autoplay.
+
+## Automated verification
+
+Install the exact development dependency versions and run the complete repeatable check:
+
+```powershell
+npm ci
+npm run verify
+```
+
+Available commands:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run check:syntax` | Parse every production JavaScript module. |
+| `npm run test:unit` | Run configuration, API, content, navigation and media unit tests. |
+| `npm run test:browser` | Run responsive, keyboard and video checks in Chrome through Playwright. |
+| `npm test` | Discover and run every `*.test.cjs` test. |
+| `npm run verify` | Run syntax checks followed by the complete suite. |
+
+Browser tests use the installed Chrome channel by default. In another environment, set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to an approved Chromium executable before running them.
+All browser network traffic is intercepted: tests do not submit real inquiries or contact YouTube.
 
 ## Manual smoke check
 
