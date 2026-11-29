@@ -73,16 +73,30 @@
     }));
     async function submit(event) {
       event.preventDefault();
+      if (state === 'sending') return;
       if (!validate()) { state = 'invalid'; render(); form.reportValidity(); return; }
       const [fullName, email, companyName, message] = fields.map(field => field.value.trim());
+      state = 'sending';
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      fields.forEach(field => { field.readOnly = true; });
+      render();
       try {
-        await submitInquiry({ fullName, email, companyName, phoneNumber: null, message }, language);
+        const confirmation = await submitInquiry({ fullName, email, companyName, phoneNumber: null, message }, language);
+        if (!Number.isSafeInteger(confirmation?.id) || confirmation.id <= 0) {
+          throw new Error('Inquiry not confirmed');
+        }
         state = 'sent';
         form.reset();
       } catch (error) {
-        state = error.code === 'CONTACT_UNAVAILABLE' ? 'unavailable' : 'error';
+        state = error?.code === 'CONTACT_UNAVAILABLE' ? 'unavailable'
+          : (error?.status === 400 || error?.statusCode === 400) ? 'rejected' : 'error';
+      } finally {
+        button.disabled = false;
+        form.setAttribute('aria-busy', 'false');
+        fields.forEach(field => { field.readOnly = false; });
+        render();
       }
-      render();
     }
     form.addEventListener('submit', submit);
     return { submit, setLanguage(value) {
