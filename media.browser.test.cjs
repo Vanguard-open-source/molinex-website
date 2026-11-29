@@ -26,9 +26,9 @@ test('shared players keep posters inert and load only after Enter or Space witho
         const file=resolve(__dirname,'.'+(url.pathname==='/'?'/index.html':url.pathname));
         if(!file.startsWith(__dirname+sep)||!existsSync(file))return route.fulfill({status:404,body:'Not found'});
         let body=readFileSync(file);
-        if(withIds && url.pathname==='/media-config.js')body=Buffer.from(body.toString()
-          .replace('productVideoId: null',"productVideoId: 'aB_cD-12345'")
-          .replace('teamVideoId: null',"teamVideoId: 'aB_cD-12345'"));
+        if(url.pathname==='/media-config.js')body=Buffer.from(body.toString()
+          .replace(/productVideoId: [^,]+/,withIds ? "productVideoId: 'aB_cD-12345'" : 'productVideoId: null')
+          .replace('teamVideoId: null',withIds ? "teamVideoId: 'aB_cD-12345'" : 'teamVideoId: null'));
         const contentType={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'}[extname(file)];
         await route.fulfill({body,contentType});
       });
