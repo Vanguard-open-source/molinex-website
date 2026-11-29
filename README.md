@@ -24,7 +24,7 @@ Prerequisites:
 
 - Git.
 - Node.js 22 or newer for the verification suite.
-- The Molinex Java backend when testing real plans or inquiries.
+- The Molinex Java backend only when testing contact inquiries. Informational plans work without it.
 - The Angular web application when checking the visitor handoff.
 
 Expected local services:
@@ -48,16 +48,20 @@ uses the local API and application addresses shown above.
 If port 5500 is unavailable, set `MOLINEX_LANDING_PORT` before starting the preview. The server
 does not consume the generic `PORT` variable used by the backend or Angular tooling.
 
-## Real API contract
+## Informational plans
 
-The landing consumes only these public operations:
+`plans.js` contains the public Basic, Professional and Enterprise descriptions and benefits in
+English and Spanish. They render locally without API requests. Keep these benefits aligned with
+the application's catalog when plans change. The landing does not publish a checkout price:
+visitors consult current prices and subscribe in the application's `/commercial/plans` page.
+There are no sign-in or account forms in the landing's plans section.
 
-- `GET /plans` loads names, prices, currency, billing periods and included benefits.
-- `POST /commercial-inquiries` sends the validated contact resource and accepts only a confirmed
-  `201` response containing a positive identifier.
+## Contact API contract
 
-The API must allow the exact landing origin through CORS. A failed catalog request must not invent
-prices, and a failed or unconfirmed inquiry must preserve the visitor's form values.
+Only contact submission depends on the backend: `POST /commercial-inquiries` sends the validated
+contact resource and accepts only a confirmed `201` response containing a positive identifier.
+The API must allow the exact landing origin through CORS. A failed or unconfirmed inquiry must
+preserve the visitor's form values.
 
 For a public environment, configure `MOLINEX_CONFIG` before `config.js` loads, following
 `config.example.js`. Only verified HTTPS API and application base URLs belong in that public
@@ -66,8 +70,8 @@ tokens in this repository.
 
 ## Video configuration
 
-`media-config.js` intentionally keeps both YouTube sources empty until the team supplies approved
-links. Without an approved source, each section displays its local poster and no fake player.
+`media-config.js` contains the approved product and team YouTube links. Each player appears
+directly in its section. Without an approved source, the section keeps its local poster.
 
 When links are available, provide only an approved 11-character YouTube ID or supported HTTPS
 YouTube URL. Playback uses `youtube-nocookie.com`, starts only after visitor action and does not
@@ -101,12 +105,12 @@ All browser network traffic is intercepted: tests do not submit real inquiries o
 Before proposing a release:
 
 1. Walk through the complete page in English and Spanish.
-2. Confirm plans come from the API and purchasable plans retain their selected plan code.
-3. Confirm visitor entry opens `/commercial/plans` and existing-account entry opens `/iam/sign-in`.
+2. Stop or block the API and confirm all three informational plans still display in both languages.
+3. Confirm visitor and plan links open `/commercial/plans` in the separate application.
 4. Submit one valid inquiry and verify the API returns `201`; also verify failed submissions retain
    the entered values.
 5. Check the page at 360, 768 and 1440 pixels without horizontal scrolling.
-6. Confirm product and team posters remain inert while video sources are empty.
+6. Confirm both approved video players display without autoplay.
 
 Release creation, `main` updates and deployment remain separate team-approved steps.
 

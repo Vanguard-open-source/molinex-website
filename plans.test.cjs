@@ -1,144 +1,48 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { create } = require('./plans.js');
-
 function element(tag) {
-  return {
-    tag,
-    dataset: {},
-    classList: { toggle() {} },
-    children: [],
+  return { tag, dataset: {}, classList: { toggle() {} }, children: [],
     append(...children) { this.children.push(...children); },
-    replaceChildren(...children) { this.children = children; }
-  };
+    replaceChildren(...children) { this.children = children; } };
 }
-
-function setup(fetchImpl, purchaseUrl) {
-  const grid = element('div');
-  const status = element('p');
-  const document = {
-    querySelector(selector) {
-      return { '#plans-catalog': grid, '#plans-status': status }[selector];
-    },
-    createElement: element
-  };
-  const load = create({ document, apiBaseUrl: '/api/v1/', purchaseUrl, fetchImpl });
-  return { load, grid, status };
+function setup(plansUrl = 'https://app.example.test/commercial/plans') {
+  const grid = element('div'), status = element('p');
+  const document = { querySelector: selector => ({ '#plans-catalog': grid, '#plans-status': status })[selector], createElement: element };
+  const render = create({ document, plansUrl, fetchImpl() { throw new Error('Informational plans must not call the API'); } });
+  return { render, grid, status };
 }
-
-const response = plans => ({ ok: true, async json() { return plans; } });
-const plan = (overrides = {}) => ({
-  code: 'BASIC',
-  name: 'Basic',
-  description: 'Track production',
-  price: { amount: 123.45, currency: 'PEN', billingPeriod: 'MONTHLY' },
-  features: [
-    { included: true, label: 'Production records' },
-    { included: false, label: 'Unincluded feature' }
-  ],
-  ...overrides
+test('three informational plans render without an API or invented prices', () => {
+  const f = setup(); f.render('es');
+  assert.deepEqual(f.grid.children.map(card => card.dataset.planCode), ['BASIC', 'PROFESSIONAL', 'ENTERPRISE']);
+  assert.deepEqual(f.grid.children.map(card => card.children[0].textContent), ['Básico', 'Profesional', 'Empresarial']);
+  assert.match(f.status.textContent, /precios vigentes.*aplicación/);
+  assert.doesNotMatch(readFileSync(join(__dirname, 'plans.js'), 'utf8'), /fetch\s*\(|fetchImpl\s*\(/);
 });
-
-function price(locale, amount, currency, period) {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount) + ' ' + period;
-}
-
-test('requests the selected language and renders the server currency, period and included benefits', async () => {
-  const { load, grid, status } = setup(async (url, options) => {
-    assert.equal(url, '/api/v1/plans');
-    const language = options.headers['Accept-Language'];
-    assert.equal(options.credentials, 'omit');
-    assert.ok(options.signal);
-    return response(language === 'es' ? [plan({
-      name: 'Básico',
-      description: 'Registra la producción',
-      price: { amount: 456.78, currency: 'USD', billingPeriod: 'YEARLY' },
-      features: [{ included: true, label: 'Registros de producción' }]
-    })] : [plan()]);
-  });
-
-  await load('en');
-  let [name, description, amount, benefits, contact] = grid.children[0].children;
-  assert.equal(name.textContent, 'Basic');
-  assert.equal(description.textContent, 'Track production');
-  assert.equal(amount.textContent, price('en-US', 123.45, 'PEN', 'per month'));
-  assert.deepEqual(benefits.children.map(item => item.textContent), ['Production records']);
-  assert.equal(contact.href, '#contact');
-
-  await load('es');
-  [name, description, amount, benefits, contact] = grid.children[0].children;
-  assert.equal(name.textContent, 'Básico');
-  assert.equal(description.textContent, 'Registra la producción');
-  assert.equal(amount.textContent, price('es-PE', 456.78, 'USD', 'al año'));
-  assert.deepEqual(benefits.children.map(item => item.textContent), ['Registros de producción']);
-  assert.equal(contact.textContent, 'Contáctanos');
-  assert.equal(status.textContent, '');
+test('included benefits match each plan and language changes replace cards without duplicates', () => {
+  const f = setup(); f.render('es');
+  assert.deepEqual(f.grid.children[0].children[2].children.map(n => n.textContent), ['Panel operativo', 'Registros de producción', 'Indicadores básicos de calidad']);
+  assert.ok(f.grid.children[1].children[2].children.some(n => n.textContent === 'Gestión de mantenimiento'));
+  assert.ok(f.grid.children[2].children[2].children.some(n => n.textContent === 'Reportes avanzados'));
+  f.render('en'); f.render('en');
+  assert.equal(f.grid.children.length, 3);
+  assert.equal(f.grid.children[0].children[0].textContent, 'Basic');
+  assert.match(f.status.textContent, /current prices/);
 });
-
-test('shows quotation and unavailable price states without substituting a price', async () => {
-  const { load, grid } = setup(async () => response([
-    plan({ quotationRequired: true, quotationMessage: 'Cotización para tu molino' }),
-    plan({ code: 'PROFESSIONAL', quotationRequired: true, quotationMessage: '' }),
-    plan({ code: 'ENTERPRISE', price: { amount: 45, currency: 'USD', billingPeriod: 'UNKNOWN' } })
-  ]));
-  await load('es');
-  assert.deepEqual(grid.children.map(card => card.children[2].textContent), [
-    'Cotización para tu molino', 'Solicitar cotización', 'Precio no disponible'
-  ]);
+test('all plan actions lead to the application catalog rather than account forms or checkout', () => {
+  const f = setup(); f.render('es');
+  for (const card of f.grid.children) {
+    const action = card.children.at(-1);
+    assert.equal(action.href, 'https://app.example.test/commercial/plans');
+    assert.equal(action.textContent, 'Ver planes en la aplicación');
+    assert.equal(action.rel, 'noopener noreferrer');
+  }
+  assert.doesNotMatch(readFileSync(join(__dirname, 'index.html'), 'utf8').match(/id="plans"[\s\S]*?<\/section>/)[0], /account-link|sign-in/);
 });
-
-test('purchasable plans preserve the selected server code in the application route', async () => {
-  const purchaseUrl = code => 'https://app.molinex.test/commercial/purchase?plan=' + code;
-  const { load, grid } = setup(
-    async () => response([
-      plan({ code: 'PROFESSIONAL' }),
-      plan({ code: 'ENTERPRISE', quotationRequired: true, quotationMessage: '' }),
-    ]),
-    purchaseUrl,
-  );
-  await load('en');
-  const purchase = grid.children[0].children.at(-1);
-  const quotation = grid.children[1].children.at(-1);
-  assert.equal(
-    purchase.href,
-    'https://app.molinex.test/commercial/purchase?plan=PROFESSIONAL',
-  );
-  assert.equal(purchase.textContent, 'Choose plan');
-  assert.equal(purchase.target, '_blank');
-  assert.equal(quotation.href, '#contact');
-  assert.equal(quotation.textContent, 'Request a quote');
-});
-
-test('clears previously loaded prices on HTTP error and handles an empty catalog', async () => {
-  let reply = response([plan()]);
-  const { load, grid, status } = setup(async () => reply);
-  await load('en');
-  assert.equal(grid.children.length, 1);
-  reply = { ok: false };
-  await load('es');
-  assert.equal(grid.children.length, 0);
-  assert.match(status.textContent, /No se pudieron cargar/);
-  reply = response([]);
-  await load('en');
-  assert.equal(grid.children.length, 0);
-  assert.match(status.textContent, /no plans available/);
-});
-
-test('a delayed earlier response cannot replace the latest language or status', async () => {
-  const pending = [];
-  const { load, grid, status } = setup(() => new Promise((resolve, reject) => {
-    pending.push({ resolve, reject });
-  }));
-
-  const oldEnglish = load('en');
-  const oldError = load('en');
-  const spanish = load('es');
-  assert.match(status.textContent, /Consultando/);
-  pending[2].resolve(response([plan({ name: 'Básico' })]));
-  await spanish;
-  pending[0].resolve(response([plan()]));
-  pending[1].reject(new Error('Offline'));
-  await Promise.all([oldEnglish, oldError]);
-  assert.equal(grid.children[0].children[0].textContent, 'Básico');
-  assert.equal(status.textContent, '');
+test('an unavailable application destination leaves the informational plans visible without broken links', () => {
+  const f = setup(null); f.render('en');
+  assert.equal(f.grid.children.length, 3);
+  for (const card of f.grid.children) assert.equal(card.children.some(n => n.tag === 'a'), false);
 });
