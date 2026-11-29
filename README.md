@@ -1,0 +1,86 @@
+# Molinex Open Source Landing
+
+Public marketing page for Molinex. It presents the product, team, current plans and contact
+channel, then sends visitors to the separate Molinex application for purchases, authentication
+and mill operations.
+
+The landing does not process payments, activate subscriptions or register accounts and mills.
+Those operations remain in the Angular application and Java API.
+
+## Repository workflow
+
+- `develop` is the integration branch.
+- Each scoped change starts from an updated `develop` in its own `feature/...` branch.
+- Commits use Conventional Commits in English.
+- Features are published, verified and merged into `develop` without squash.
+- `main`, releases, tags and deployment are updated only after team acceptance.
+
+Do not copy the final ZIP over this repository. Port only the required changes so the history and
+the contributions already integrated from other team members remain intact.
+
+## Local integrated preview
+
+Prerequisites:
+
+- Git.
+- Node.js 22 or newer for the verification suite.
+- Python 3 for the zero-configuration static preview.
+- The Molinex Java backend when testing real plans or inquiries.
+- The Angular web application when checking the visitor handoff.
+
+Expected local services:
+
+| Service | Address |
+| --- | --- |
+| Landing | `http://127.0.0.1:5500` |
+| Java API | `http://127.0.0.1:8080/api/v1` |
+| Angular application | `http://127.0.0.1:4200` |
+
+Start the backend with its local `dev` profile and database configuration, then start the Angular
+application on port 4200. From this repository, serve the landing:
+
+```powershell
+python -m http.server 5500 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:5500`. When the landing runs on a loopback host, `config.js` automatically
+uses the local API and application addresses shown above.
+
+## Real API contract
+
+The landing consumes only these public operations:
+
+- `GET /plans` loads names, prices, currency, billing periods and included benefits.
+- `POST /commercial-inquiries` sends the validated contact resource and accepts only a confirmed
+  `201` response containing a positive identifier.
+
+The API must allow the exact landing origin through CORS. A failed catalog request must not invent
+prices, and a failed or unconfirmed inquiry must preserve the visitor's form values.
+
+For a public environment, configure `MOLINEX_CONFIG` before `config.js` loads, following
+`config.example.js`. Only verified HTTPS API and application base URLs belong in that public
+configuration. Never place Stripe keys, JWT secrets, database credentials or private recovery
+tokens in this repository.
+
+## Video configuration
+
+`media-config.js` intentionally keeps both YouTube sources empty until the team supplies approved
+links. Without an approved source, each section displays its local poster and no fake player.
+
+When links are available, provide only an approved 11-character YouTube ID or supported HTTPS
+YouTube URL. Playback uses `youtube-nocookie.com`, starts only after visitor action and does not
+autoplay.
+
+## Manual smoke check
+
+Before proposing a release:
+
+1. Walk through the complete page in English and Spanish.
+2. Confirm plans come from the API and purchasable plans retain their selected plan code.
+3. Confirm visitor entry opens `/commercial/plans` and existing-account entry opens `/iam/sign-in`.
+4. Submit one valid inquiry and verify the API returns `201`; also verify failed submissions retain
+   the entered values.
+5. Check the page at 360, 768 and 1440 pixels without horizontal scrolling.
+6. Confirm product and team posters remain inert while video sources are empty.
+
+Release creation, `main` updates and deployment remain separate team-approved steps.
