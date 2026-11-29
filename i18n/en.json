@@ -110,5 +110,16 @@
     "submit": "Request information",
     "validation": "Enter a value within the indicated character limit.",
     "privacy": "When contact is available, submitting sends your name, email, company and message to Molinex to answer your inquiry. If delivery cannot be confirmed, your entries stay in this form. Molinex is an academic project; do not include sensitive information."
+  },
+  "team": {
+    "eyebrow": "About the team",
+    "title": "Meet Vanguard, the team behind Molinex.",
+    "intro": "Five students collaborating on Molinex, an academic project for rice mills.",
+    "nav": "Team",
+    "members": "Vanguard members",
+    "videoTitle": "Meet the Vanguard team",
+    "videoDescription": "Get to know the five members and their contributions to Molinex. The team video will appear here when it is available.",
+    "play": "Play the team video",
+    "link": "Watch the team video on YouTube"
   }
 }
