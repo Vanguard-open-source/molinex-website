@@ -63,10 +63,10 @@ contact resource and accepts only a confirmed `201` response containing a positi
 The API must allow the exact landing origin through CORS. A failed or unconfirmed inquiry must
 preserve the visitor's form values.
 
-For a public environment, configure `MOLINEX_CONFIG` before `config.js` loads, following
-`config.example.js`. Only verified HTTPS API and application base URLs belong in that public
-configuration. Never place Stripe keys, JWT secrets, database credentials or private recovery
-tokens in this repository.
+The public default points to the deployed Molinex API. A different public environment can override
+`MOLINEX_CONFIG` before `config.js` loads, following `config.example.js`. Only verified HTTPS API
+and application base URLs belong in that public configuration. Never place Stripe keys, JWT
+secrets, database credentials or private recovery tokens in this repository.
 
 ## Video configuration
 

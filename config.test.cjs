@@ -10,7 +10,7 @@ test('startup keeps local settings separate from public defaults', () => {
   assert.equal(local.appBaseUrl, 'http://127.0.0.1:4200');
   assert.equal(local.mode, 'local');
   const publicConfig = resolve(undefined, { hostname: 'molinex.test', origin: 'https://molinex.test' });
-  assert.equal(publicConfig.apiBaseUrl, 'https://molinex.test/api/v1');
+  assert.equal(publicConfig.apiBaseUrl, 'https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1');
   assert.equal(publicConfig.appBaseUrl, 'https://lemon-meadow-06ea8a41e.1.azurestaticapps.net');
   assert.deepEqual(publicConfig.errors, []);
   assert.ok(Object.isFrozen(publicConfig));
@@ -25,8 +25,8 @@ test('explicit invalid URLs are disabled without replacing them with a different
     assert.deepEqual(result.errors, ['apiBaseUrl']);
   }
   const noOrigin = resolve();
-  assert.equal(noOrigin.apiBaseUrl, null);
-  assert.ok(noOrigin.errors.includes('apiBaseUrl'));
+  assert.equal(noOrigin.apiBaseUrl, 'https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1');
+  assert.deepEqual(noOrigin.errors, []);
 });
 
 test('public overrides and endpoint joining preserve the configured base path', () => {
