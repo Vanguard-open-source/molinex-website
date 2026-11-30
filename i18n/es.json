@@ -1,13 +1,158 @@
 {
-  "nav": ["Solución", "Funciones", "Planes"],
-  "hero": ["Inteligencia operativa para molinos de arroz", "Convierte los datos de tu molino en mejores decisiones.", "Molinex conecta los datos de producción, calidad, materia prima y mantenimiento para reducir pérdidas, detectar anomalías y mejorar el rendimiento.", "Abrir aplicación Molinex", "Conoce Molinex →"],
-  "trust": ["✓ Datos en un solo lugar", "✓ Diseñado para molinos de arroz", "✓ SaaS basado en la web"],
-  "challenge": ["El desafío", "Las buenas decisiones necesitan información conectada.", "Datos dispersos", "Paradas inesperadas", "Pérdidas ocultas"],
-  "feature": ["Una plataforma, operaciones más claras", "Todo lo que tu equipo necesita para saber qué está pasando.", "Panel operativo", "Trazabilidad de lotes", "Control de mantenimiento", "Alertas y recomendaciones"],
-  "audience": ["Diseñado para tu equipo", "Una vista compartida para cada rol."],
-  "benefits": ["De los datos a la acción", "Beneficios que tu operación puede sentir."],
-  "process": ["Cómo funciona", "Un camino simple de los registros a las recomendaciones."],
-  "plans": ["Planes que crecen con tu molino", "Comienza con lo que necesitas hoy."],
-  "contact": ["¿Listo para mejorar tu operación?", "Encontremos el punto de partida ideal para tu molino.", "Solicitar información"],
-  "more": ["Abrir aplicación Molinex →", "Cotización personalizada", "Conocer más", "Nombre completo", "Correo laboral", "Tamaño del molino", "¿Qué te gustaría mejorar?", "Formulario de demostración: conecta un backend antes de recopilar solicitudes."]
+  "product": [
+    "Sobre el producto",
+    "Conoce Molinex",
+    "Molinex ayuda a los molinos de arroz a reunir sus registros de producción, calidad y mantenimiento. Compara el rendimiento y la calidad por lote, consulta el historial de los equipos y elige un plan de suscripción para tu molino."
+  ],
+  "nav": [
+    "Solución",
+    "Funciones",
+    "Planes"
+  ],
+  "hero": [
+    "Inteligencia operativa para molinos de arroz",
+    "Convierte los datos de tu molino en mejores decisiones.",
+    "Molinex conecta los datos de producción, calidad, materia prima y mantenimiento para reducir pérdidas, detectar anomalías y mejorar el rendimiento.",
+    "Abrir aplicación Molinex",
+    "Conoce Molinex →"
+  ],
+  "trust": [
+    "✓ Datos en un solo lugar",
+    "✓ Diseñado para molinos de arroz",
+    "✓ SaaS basado en la web"
+  ],
+  "challenge": [
+    "El desafío",
+    "Las buenas decisiones necesitan información conectada.",
+    "Datos dispersos",
+    "Paradas inesperadas",
+    "Pérdidas ocultas"
+  ],
+  "feature": [
+    "Operación del molino de arroz",
+    "Producción, calidad y mantenimiento en un solo lugar.",
+    "Consulta los registros que tu molino ya lleva y revisa qué necesita seguimiento.",
+    "Registros de producción",
+    "Consulta los registros de producción y compara el volumen producido por lote.",
+    "Calidad y rendimiento",
+    "Revisa el rendimiento de molienda, la merma y el arroz quebrado para entender las diferencias entre lotes.",
+    "Mantenimiento de equipos",
+    "Registra trabajos preventivos y correctivos y consulta el historial de cada máquina.",
+    "Trazabilidad de lotes",
+    "Sigue la materia prima y los lotes de producción desde la recepción hasta el procesamiento."
+  ],
+  "audience": [
+    "Para quienes trabajan en el molino",
+    "Qué puede hacer cada rol en Molinex.",
+    "Administradores",
+    "Compara los resultados del molino.",
+    "Revisa juntos los registros de producción, rendimiento y calidad para decidir qué desviaciones requieren atención.",
+    "Operadores de producción",
+    "Mantén al día el registro de cada lote.",
+    "Ingresa los datos de producción y registra las incidencias que el equipo debe revisar.",
+    "Técnicos de mantenimiento",
+    "Consulta los trabajos previos antes del próximo servicio.",
+    "Revisa el historial de los equipos y registra el mantenimiento preventivo y las reparaciones."
+  ],
+  "benefits": [
+    "De los registros a las decisiones",
+    "Usa los registros del molino para decidir qué revisar primero.",
+    "Compara los registros de producción, calidad y mantenimiento para orientar los próximos pasos del equipo.",
+    "Rendimiento y merma",
+    "Investiga cambios entre lotes.",
+    "Compara el rendimiento de molienda, la merma y el arroz quebrado para identificar qué lotes requieren revisión.",
+    "Planificación del mantenimiento",
+    "Usa el historial de servicio para planificar inspecciones.",
+    "Consulta reparaciones y trabajos preventivos anteriores para decidir qué inspeccionar después.",
+    "Registros compartidos",
+    "Coordina el seguimiento entre roles.",
+    "Administradores, operadores y técnicos pueden consultar los mismos registros al revisar una incidencia."
+  ],
+  "process": [
+    "Cómo funciona",
+    "Un camino simple de los registros a las recomendaciones."
+  ],
+  "plans": [
+    "Planes que crecen con tu molino",
+    "Comienza con lo que necesitas hoy."
+  ],
+  "contact": [
+    "¿Listo para mejorar tu operación?",
+    "Encontremos el punto de partida ideal para tu molino.",
+    "Solicitar información"
+  ],
+  "page": {
+    "dashboard.overview": "Resumen operativo",
+    "dashboard.live": "Ilustrativo",
+    "dashboard.yield": "Rendimiento de producción",
+    "dashboard.waste": "Merma",
+    "dashboard.alert-title": "Revisión de mantenimiento",
+    "dashboard.alert-description": "La secadora 02 se muestra como un ejemplo de equipo por inspeccionar.",
+    "dashboard.disclaimer": "Interfaz ilustrativa con valores ficticios; no representa resultados medidos.",
+    "challenge.context": "Los molinos de arroz generan información valiosa en cada etapa, pero los registros de producción, calidad, materia prima y mantenimiento suelen estar separados en hojas de cálculo, documentos físicos o sistemas desconectados.",
+    "challenge.impact": "Esto dificulta entender por qué ocurren las pérdidas, responder ante problemas de los equipos y proteger la calidad del producto final.",
+    "challenge.scattered": "La información importante es difícil de encontrar y comparar.",
+    "challenge.downtime": "El mantenimiento reactivo puede interrumpir la producción y aumentar los costos.",
+    "challenge.losses": "La merma, el arroz quebrado y las desviaciones de calidad pueden detectarse demasiado tarde.",
+    "process.description": "Comienza con la información que tu molino ya genera. Molinex la organiza para que cada rol consulte los registros que requieren atención.",
+    "process.collect-title": "Registra las operaciones",
+    "process.collect-description": "Reúne los registros de producción, calidad, materia prima y mantenimiento.",
+    "process.review-title": "Revisa la operación",
+    "process.review-description": "Consulta indicadores, lotes e historial de equipos desde una vista operativa.",
+    "process.act-title": "Coordina el seguimiento",
+    "process.act-description": "Usa registros compartidos para investigar desviaciones y priorizar el trabajo.",
+    "plans.description": "Elige la visibilidad operativa que se adapte al tamaño y los objetivos de tu empresa.",
+    "footer.tagline": "Visibilidad operativa para una mejor molienda de arroz.",
+    "footer.explore": "Explorar",
+    "footer.solution": "Solución",
+    "footer.features": "Funciones",
+    "footer.benefits": "Beneficios",
+    "footer.plans": "Planes",
+    "footer.legal": "Legal",
+    "footer.terms": "Términos y condiciones",
+    "footer.privacy": "Política de privacidad",
+    "footer.copyright": "© 2026 Vanguard. Molinex es un proyecto académico.",
+    "footer.languages": "Inglés · Español",
+    "legal.terms-title": "Términos y condiciones",
+    "legal.terms-description": "Esta landing pública presenta Molinex como un proyecto académico. Los pagos, las suscripciones y el registro de cuentas o molinos ocurren únicamente en la aplicación Molinex. La disponibilidad y las condiciones de los planes siguen sujetas a validación.",
+    "legal.privacy-title": "Política de privacidad",
+    "home.explore": "Explora Molinex",
+    "home.product": "Producto",
+    "home.product-description": "Descubre qué puede hacer Molinex por tu molino.",
+    "home.team": "Equipo Vanguard",
+    "home.team-description": "Conoce a las cinco personas detrás de Molinex.",
+    "home.plans": "Planes de suscripción",
+    "home.plans-description": "Compara las opciones para tu operación."
+  },
+  "contactExperience": {
+    "intro": "Cuéntanos sobre tu molino y los desafíos que quieres resolver.",
+    "labels": [
+      "Nombre completo",
+      "Correo laboral",
+      "Empresa o molino",
+      "¿Qué te gustaría mejorar?"
+    ],
+    "help": "Todos los campos son obligatorios. El mensaje admite hasta 2.000 caracteres.",
+    "idle": "Tu consulta solo se confirma cuando el servidor la acepta.",
+    "invalid": "Revisa los campos obligatorios, el correo y los límites de caracteres.",
+    "sending": "Enviando consulta…",
+    "sent": "Gracias. Molinex confirmó y guardó tu consulta.",
+    "rejected": "Tu consulta no fue aceptada. Revisa los campos y vuelve a intentarlo; conservamos tus datos.",
+    "error": "No pudimos confirmar la recepción. Conservamos tus datos. Revisa la conexión antes de volver a enviar.",
+    "unavailable": "El contacto no está disponible temporalmente. Conservamos tus datos; vuelve a intentarlo más tarde.",
+    "submit": "Solicitar información",
+    "validation": "Ingresa un valor dentro del límite de caracteres indicado.",
+    "privacy": "Cuando el contacto está disponible, al enviar se comparten tu nombre, correo, empresa y mensaje con Molinex para responder tu consulta. Si no se confirma la recepción, los datos permanecen en este formulario. Molinex es un proyecto académico; no incluyas información sensible."
+  },
+  "team": {
+    "eyebrow": "Sobre el equipo",
+    "title": "Conoce a Vanguard, el equipo detrás de Molinex.",
+    "intro": "Cinco estudiantes colaboran en Molinex, un proyecto académico para molinos de arroz.",
+    "nav": "Equipo",
+    "members": "Integrantes de Vanguard",
+    "videoTitle": "Conoce al equipo Vanguard",
+    "videoDescription": "Conoce a los cinco integrantes y sus aportes a Molinex. El video del equipo aparecerá aquí cuando esté disponible.",
+    "play": "Reproducir el video del equipo",
+    "link": "Ver el video del equipo en YouTube"
+  }
 }

@@ -3,14 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Molinex helps rice mills improve production visibility, reduce losses and anticipate equipment failures with intelligent operational analysis." />
-    <meta name="keywords" content="rice mill, operational intelligence, predictive maintenance, rice production, Molinex" />
+    <meta name="description" content="Molinex gives rice mills one place to review production, quality, traceability and maintenance records." />
+    <meta name="keywords" content="rice mill, operational visibility, maintenance records, rice production, Molinex" />
     <meta name="author" content="Vanguard - Molinex" />
     <meta name="theme-color" content="#0f766e" />
     <title>Molinex | Intelligence for better rice milling</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="brand-overrides.css?v=3" />
     <link rel="stylesheet" href="enhancements.css" />
+    <link rel="stylesheet" href="media.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,21 +29,23 @@
           <span aria-hidden="true">☰</span>
         </button>
         <div class="nav-links" id="main-menu">
+          <a href="#about-product" class="product-nav-link" data-i18n="home.product">Product</a>
           <a href="#solution">Solution</a>
           <a href="#features">Features</a>
           <a href="#plans">Plans</a>
+          <a href="#about-team" class="team-nav-link">Team</a>
           <div class="language-switcher" role="group" aria-label="Language selector">
             <button class="language-button active" type="button" data-language="en" aria-pressed="true">EN</button>
             <span aria-hidden="true">/</span>
             <button class="language-button" type="button" data-language="es" aria-pressed="false">ES</button>
           </div>
-          <a class="button button-small app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/" target="_blank" rel="noopener">Open Molinex App</a>
+          <a class="button button-small app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/commercial/plans" target="_blank" rel="noopener">Open Molinex App</a>
           <a href="#contact" class="button button-small">Request information</a>
         </div>
       </nav>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy">
@@ -50,8 +53,8 @@
             <h1>Turn mill data into better decisions.</h1>
             <p class="hero-text">Molinex connects production, quality, raw materials and maintenance data so your team can reduce losses, detect anomalies and improve performance.</p>
             <div class="hero-actions">
-              <a class="button button-accent app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/" target="_blank" rel="noopener">Open Molinex App</a>
-              <a class="button button-secondary" href="#solution">Discover Molinex <span aria-hidden="true">→</span></a>
+              <a class="button button-accent app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/commercial/plans" target="_blank" rel="noopener">Open Molinex App</a>
+              <a class="button button-secondary" href="#about-product">Discover Molinex <span aria-hidden="true">→</span></a>
             </div>
             <div class="trust-row" aria-label="Molinex benefits">
               <span>✓ Data in one place</span>
@@ -59,14 +62,43 @@
               <span>✓ Web-based SaaS</span>
             </div>
           </div>
-          <div class="dashboard-card" aria-label="Illustration of the Molinex operational dashboard">
-            <div class="card-topline"><span>Operational overview</span><span class="status-dot">Live</span></div>
+          <div class="dashboard-card" aria-label="Illustrative Molinex operational overview">
+            <div class="card-topline"><span data-i18n="dashboard.overview">Operational overview</span><span class="status-dot" data-i18n="dashboard.live">Illustrative</span></div>
             <div class="metric-row">
-              <div><span class="metric-label">Production yield</span><strong>86.4%</strong><small class="positive">↑ 8.2%</small></div>
-              <div><span class="metric-label">Waste</span><strong>4.8%</strong><small class="positive">↓ 2.1%</small></div>
+              <div><span class="metric-label" data-i18n="dashboard.yield">Production yield</span><strong>86.4%</strong><small class="positive">↑ 8.2%</small></div>
+              <div><span class="metric-label" data-i18n="dashboard.waste">Waste</span><strong>4.8%</strong><small class="positive">↓ 2.1%</small></div>
             </div>
             <div class="chart" aria-hidden="true"><span style="height: 38%"></span><span style="height: 52%"></span><span style="height: 45%"></span><span style="height: 68%"></span><span style="height: 60%"></span><span style="height: 82%"></span><span style="height: 76%"></span><span style="height: 91%"></span></div>
-            <div class="alert-card"><span class="alert-icon" aria-hidden="true">!</span><div><strong>Maintenance alert</strong><p>Dryer 02 may require inspection soon.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+            <div class="alert-card"><span class="alert-icon" aria-hidden="true">!</span><div><strong data-i18n="dashboard.alert-title">Maintenance review</strong><p data-i18n="dashboard.alert-description">Dryer 02 is shown as an example item to inspect.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+            <p class="dashboard-note" data-i18n="dashboard.disclaimer">Illustrative interface with fictional values; it does not represent measured results.</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="homepage-overview container" aria-labelledby="homepage-overview-title">
+        <p id="homepage-overview-title" class="eyebrow" data-i18n="home.explore">Explore Molinex</p>
+        <div class="homepage-overview-links">
+          <a href="#about-product"><strong data-i18n="home.product">Product</strong><span data-i18n="home.product-description">Discover what Molinex can do for your mill.</span></a>
+          <a href="#about-team"><strong data-i18n="home.team">Vanguard team</strong><span data-i18n="home.team-description">Meet the five people behind Molinex.</span></a>
+          <a href="#plans"><strong data-i18n="home.plans">Subscription plans</strong><span data-i18n="home.plans-description">Compare the options for your operation.</span></a>
+        </div>
+      </nav>
+
+      <section class="section product-section" id="about-product" tabindex="-1" aria-labelledby="product-title">
+        <div class="container product-layout">
+          <div class="section-heading product-copy">
+            <p class="eyebrow">About the product</p>
+            <h2 id="product-title">Get to know Molinex</h2>
+            <p>Molinex helps rice mills bring production, quality and maintenance records together. Compare yield and quality across lots, follow equipment service history and choose a subscription plan for your mill.</p>
+          </div>
+          <div class="product-media">
+            <div class="product-video-frame">
+              <div class="product-poster">
+                <img src="assets/molinex-logo-transparent.png" alt="" loading="lazy" />
+              </div>
+              <button class="button product-video-play" type="button" hidden>Play the product video</button>
+            </div>
+            <a class="product-video-link" hidden>Watch the product video on YouTube</a>
           </div>
         </div>
       </section>
@@ -74,78 +106,111 @@
       <section class="section problem-section" id="solution">
         <div class="container two-column">
           <div><p class="eyebrow">The challenge</p><h2>Good decisions need connected information.</h2></div>
-          <div><p>Rice mills generate valuable information at every stage, but production, quality, raw material and maintenance records are often separated across spreadsheets, paper records or disconnected systems.</p><p>That makes it harder to understand why losses happen, react to equipment failures and protect the quality of the final product.</p></div>
+          <div><p data-i18n="challenge.context">Rice mills generate valuable information at every stage, but production, quality, raw material and maintenance records are often separated across spreadsheets, paper records or disconnected systems.</p><p data-i18n="challenge.impact">That makes it harder to understand why losses happen, respond to equipment issues and protect the quality of the final product.</p></div>
         </div>
         <div class="container challenge-grid">
-          <article><span class="icon-box" aria-hidden="true">◌</span><h3>Scattered data</h3><p>Important information is difficult to find and compare.</p></article>
-          <article><span class="icon-box" aria-hidden="true">↯</span><h3>Unexpected downtime</h3><p>Reactive maintenance can interrupt production and increase costs.</p></article>
-          <article><span class="icon-box" aria-hidden="true">◒</span><h3>Hidden losses</h3><p>Merma, broken rice and quality deviations are detected too late.</p></article>
+          <article><span class="icon-box" aria-hidden="true">◌</span><h3>Scattered data</h3><p data-i18n="challenge.scattered">Important information is difficult to find and compare.</p></article>
+          <article><span class="icon-box" aria-hidden="true">↯</span><h3>Unexpected downtime</h3><p data-i18n="challenge.downtime">Reactive maintenance can interrupt production and increase costs.</p></article>
+          <article><span class="icon-box" aria-hidden="true">◒</span><h3>Hidden losses</h3><p data-i18n="challenge.losses">Waste, broken rice and quality deviations can be detected too late.</p></article>
         </div>
       </section>
 
       <section class="section accent-section" id="features">
-        <div class="container section-heading"><p class="eyebrow">One platform, clearer operations</p><h2>Everything your team needs to see what is happening.</h2><p>Molinex gives every role the information and context needed to act at the right time.</p></div>
+        <div class="container section-heading"><p class="eyebrow">Rice mill operations</p><h2>Production, quality and maintenance in one place.</h2><p>Review the records your mill already keeps and see where your team needs to follow up.</p></div>
         <div class="container feature-grid">
-          <article class="feature-card featured"><span class="feature-number">01</span><h3>Operational dashboard</h3><p>Monitor yield, waste, quality and production indicators in one clear view.</p><a class="app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/" target="_blank" rel="noopener">Open Molinex App <span aria-hidden="true">→</span></a></article>
-          <article class="feature-card"><span class="feature-number">02</span><h3>Lot traceability</h3><p>Follow raw materials and production lots from reception to processing.</p></article>
-          <article class="feature-card"><span class="feature-number">03</span><h3>Maintenance control</h3><p>Record preventive and corrective work and keep a reliable equipment history.</p></article>
-          <article class="feature-card"><span class="feature-number">04</span><h3>Alerts and recommendations</h3><p>Identify unusual behavior and prioritize actions before problems grow.</p></article>
+          <article class="feature-card featured"><span class="feature-number">01</span><h3>Production records</h3><p>Review production records and compare output across lots.</p><a class="app-link" href="https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/commercial/plans" target="_blank" rel="noopener">Open Molinex App <span aria-hidden="true">→</span></a></article>
+          <article class="feature-card"><span class="feature-number">02</span><h3>Quality and yield</h3><p>Review milling yield, losses and broken rice to understand differences between lots.</p></article>
+          <article class="feature-card"><span class="feature-number">03</span><h3>Equipment maintenance</h3><p>Record preventive and corrective work and consult each machine’s service history.</p></article>
+          <article class="feature-card"><span class="feature-number">04</span><h3>Lot traceability</h3><p>Follow raw materials and production lots from intake through processing.</p></article>
         </div>
       </section>
 
       <section class="section" id="audiences">
-        <div class="container section-heading"><p class="eyebrow">Designed around your team</p><h2>A shared view for every role.</h2></div>
+        <div class="container section-heading"><p class="eyebrow">For the people who run the mill</p><h2>What each role can do in Molinex.</h2></div>
         <div class="container audience-grid">
-          <article><span class="audience-tag">For managers</span><h3>Make decisions with confidence.</h3><p>See the operational picture, compare performance and identify opportunities to reduce costs.</p></article>
-          <article><span class="audience-tag">For maintenance technicians</span><h3>Act before failures stop production.</h3><p>Track equipment, maintenance history, anomalies and recommended actions in one place.</p></article>
-          <article><span class="audience-tag">For production operators</span><h3>Keep the process moving.</h3><p>Register production information and report issues through a simple, accessible experience.</p></article>
+          <article><span class="audience-tag">Administrators</span><h3>Compare results across the mill.</h3><p>Review production, yield and quality records together to decide which deviations need attention.</p></article>
+          <article><span class="audience-tag">Production operators</span><h3>Keep each lot’s record up to date.</h3><p>Enter production figures and record issues the team needs to review.</p></article>
+          <article><span class="audience-tag">Maintenance technicians</span><h3>Review past work before the next service.</h3><p>Check equipment history and record preventive maintenance and repairs.</p></article>
         </div>
       </section>
 
       <section class="section benefits-section" id="benefits">
-        <div class="container section-heading"><p class="eyebrow">From data to action</p><h2>Benefits your operation can feel.</h2><p>Molinex turns scattered records into practical decisions for every stage of the mill.</p></div>
+        <div class="container section-heading"><p class="eyebrow">From records to decisions</p><h2>Use mill records to decide what to review first.</h2><p>Compare production, quality and maintenance records to guide the team’s next steps.</p></div>
         <div class="container benefit-grid">
-          <article><span class="benefit-value">Less waste</span><h3>Find losses earlier.</h3><p>Track yield, merma and broken rice so your team can investigate deviations before they become expensive.</p></article>
-          <article><span class="benefit-value">More uptime</span><h3>Plan maintenance with context.</h3><p>Combine equipment history and operational signals to prioritize inspections and reduce unexpected stops.</p></article>
-          <article><span class="benefit-value">One shared view</span><h3>Make decisions together.</h3><p>Give managers, technicians and operators the same reliable picture of what is happening.</p></article>
+          <article><span class="benefit-value">Yield and losses</span><h3>Investigate changes between lots.</h3><p>Compare milling yield, losses and broken rice to identify lots that need review.</p></article>
+          <article><span class="benefit-value">Maintenance planning</span><h3>Use service history to plan inspections.</h3><p>Review past repairs and preventive work when deciding what to inspect next.</p></article>
+          <article><span class="benefit-value">Shared records</span><h3>Coordinate follow-up across roles.</h3><p>Administrators, operators and technicians can refer to the same records when discussing an issue.</p></article>
         </div>
       </section>
 
       <section class="section process-section" id="how-it-works">
-        <div class="container two-column process-intro"><div><p class="eyebrow">How it works</p><h2>A simple path from records to recommendations.</h2></div><p>Start with the information your mill already generates. Molinex organizes it, connects the context and surfaces the actions that deserve attention.</p></div>
-        <div class="container process-grid"><article><span>01</span><h3>Connect your data</h3><p>Bring together production, quality, raw material and maintenance records.</p></article><article><span>02</span><h3>See the operation</h3><p>Monitor indicators, lots and equipment history from one operational view.</p></article><article><span>03</span><h3>Act with confidence</h3><p>Use alerts and recommendations to investigate deviations and prioritize work.</p></article></div>
+        <div class="container two-column process-intro"><div><p class="eyebrow">How it works</p><h2>A simple path from records to recommendations.</h2></div><p data-i18n="process.description">Start with the information your mill already generates. Molinex organizes it so each role can review the records that need attention.</p></div>
+        <div class="container process-grid"><article><span>01</span><h3 data-i18n="process.collect-title">Register operations</h3><p data-i18n="process.collect-description">Bring together production, quality, raw material and maintenance records.</p></article><article><span>02</span><h3 data-i18n="process.review-title">Review the operation</h3><p data-i18n="process.review-description">Consult indicators, lots and equipment history from one operational view.</p></article><article><span>03</span><h3 data-i18n="process.act-title">Coordinate follow-up</h3><p data-i18n="process.act-description">Use shared records to investigate deviations and prioritize work.</p></article></div>
       </section>
 
       <section class="section plans-section" id="plans">
-        <div class="container section-heading"><p class="eyebrow">Plans that grow with your mill</p><h2>Start with what you need today.</h2><p>Choose the operational visibility that matches the size and goals of your business.</p></div>
-        <div class="container plans-grid">
-          <article class="plan-card"><p class="plan-name">Basic</p><h3>For starting visibility</h3><p class="plan-description">Core tools for smaller mills beginning their digital journey.</p><p class="plan-price">Custom quote</p><ul><li>Operational dashboard</li><li>Production records</li><li>Basic quality indicators</li></ul><a class="button button-outline" href="#contact">Learn more</a></article>
-          <article class="plan-card popular"><span class="popular-label">Most flexible</span><p class="plan-name">Professional</p><h3>For connected operations</h3><p class="plan-description">More context and control for growing teams.</p><p class="plan-price">Custom quote</p><ul><li>Everything in Basic</li><li>Lot traceability</li><li>Maintenance management</li><li>Alerts and recommendations</li></ul><a class="button button-accent" href="#contact">Learn more</a></article>
-          <article class="plan-card"><p class="plan-name">Enterprise</p><h3>For advanced performance</h3><p class="plan-description">A broader view for complex operations and multiple teams.</p><p class="plan-price">Custom quote</p><ul><li>Everything in Professional</li><li>Advanced reports</li><li>Operational trends</li><li>Scalable support</li></ul><a class="button button-outline" href="#contact">Learn more</a></article>
+        <div class="container section-heading"><p class="eyebrow">Plans that grow with your mill</p><h2>Start with what you need today.</h2><p data-i18n="plans.description">Choose the operational visibility that matches the size and goals of your business.</p></div>
+        <p class="container" id="plans-status">Compare the included features here. Check current prices and subscribe in the Molinex application.</p>
+        <noscript><p class="container">Molinex offers Basic, Professional and Enterprise plans. Open the Molinex application to compare current prices and subscribe.</p></noscript>
+        <div class="container plans-grid" id="plans-catalog"></div>
+      </section>
+
+      <section class="section team-section" id="about-team" tabindex="-1" aria-labelledby="team-title">
+        <div class="container section-heading">
+          <p class="eyebrow" data-team-copy="eyebrow">About the team</p>
+          <h2 id="team-title" data-team-copy="title">Meet Vanguard, the team behind Molinex.</h2>
+          <p data-team-copy="intro">Five students collaborating on Molinex, an academic project for rice mills.</p>
+        </div>
+        <ul class="container team-grid" aria-label="Vanguard members">
+          <li><span class="team-monogram" aria-hidden="true">GG</span><h3>Giovanni Marcelo Gallegos De La Cruz</h3></li>
+          <li><span class="team-monogram" aria-hidden="true">LC</span><h3>Luisa Nhiriel Casalino Berrocal</h3></li>
+          <li><span class="team-monogram" aria-hidden="true">AJ</span><h3>Antony Alexander Jimenez Saavedra</h3></li>
+          <li><span class="team-monogram" aria-hidden="true">BH</span><h3>Brayan Benjamin Huerta Cardenas</h3></li>
+          <li><span class="team-monogram" aria-hidden="true">FR</span><h3>Fabricio Jose Rivera Rupay</h3></li>
+        </ul>
+        <div class="container team-video-layout">
+          <div><h3 data-team-copy="videoTitle">Meet the Vanguard team</h3><p data-team-copy="videoDescription">Get to know the five members, their contributions to Molinex and what they learned while building it.</p></div>
+          <div>
+            <div class="product-video-frame team-video-frame">
+              <div class="product-poster team-poster"><img src="assets/media/team-poster.svg" alt="Vanguard · Molinex" width="960" height="540" loading="lazy" /></div>
+              <button class="button product-video-play" type="button" hidden>Play the team video</button>
+            </div>
+            <a class="product-video-link" hidden target="_blank" rel="noopener noreferrer">Watch the team video on YouTube</a>
+          </div>
         </div>
       </section>
 
-      <section class="section cta-section" id="contact">
+      <section class="section cta-section" id="contact" tabindex="-1">
         <div class="container cta-grid">
           <div><p class="eyebrow">Ready to improve your operation?</p><h2>Let’s find the right starting point for your mill.</h2><p>Tell us a little about your operation and the challenges you want to solve.</p></div>
           <form class="contact-form" id="contact-form" novalidate>
-            <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required />
-            <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required />
-            <label for="mill-size">Mill size</label><select id="mill-size" name="mill-size" required><option value="">Select an option</option><option>Small</option><option>Medium</option><option>Large</option></select>
-            <label for="message">What would you like to improve?</label><textarea id="message" name="message" rows="4" required></textarea>
+            <label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required />
+            <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required />
+            <label for="company-name">Company or mill</label><input id="company-name" name="company-name" type="text" autocomplete="organization" maxlength="160" required />
+            <label for="message">What would you like to improve?</label><textarea id="message" name="message" rows="4" maxlength="2000" required aria-describedby="contact-help"></textarea>
+            <p id="contact-help">All fields are required. Include up to 2,000 characters in your message.</p>
             <button class="button" type="submit">Request information</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite">Demo form: connect a backend before collecting customer requests.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite">Your inquiry is only confirmed after the server accepts it.</p>
           </form>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-grid"><div><a class="brand footer-brand" href="#top" aria-label="Molinex home"><span class="footer-icon-crop"><img src="assets/molinex-logo-transparent.png" alt="" /></span><span class="footer-wordmark">Molinex</span></a><p>Operational intelligence for better rice milling.</p></div><div><h3>Explore</h3><a href="#solution">Solution</a><a href="#features">Features</a><a href="#benefits">Benefits</a><a href="#plans">Plans</a></div><div><h3>Legal</h3><a href="#terms">Terms and conditions</a><a href="#privacy">Privacy policy</a></div></div>
-      <div class="container footer-bottom"><span>© 2026 Vanguard. Molinex is an academic project.</span><span class="footer-language">English · Español</span></div>
+      <div class="container footer-grid"><div><a class="brand footer-brand" href="#top" aria-label="Molinex home"><span class="footer-icon-crop"><img src="assets/molinex-logo-transparent.png" alt="" /></span><span class="footer-wordmark">Molinex</span></a><p data-i18n="footer.tagline">Operational visibility for better rice milling.</p></div><div><h3 data-i18n="footer.explore">Explore</h3><a href="#about-team" class="footer-team-link">About the team</a><a href="#about-product" class="footer-product-link">About the product</a><a href="#solution" data-i18n="footer.solution">Solution</a><a href="#features" data-i18n="footer.features">Features</a><a href="#benefits" data-i18n="footer.benefits">Benefits</a><a href="#plans" data-i18n="footer.plans">Plans</a></div><div><h3 data-i18n="footer.legal">Legal</h3><a href="#terms" data-i18n="footer.terms">Terms and conditions</a><a href="#privacy" data-i18n="footer.privacy">Privacy policy</a></div></div>
+      <div class="container footer-bottom"><span data-i18n="footer.copyright">© 2026 Vanguard. Molinex is an academic project.</span><span class="footer-language" data-i18n="footer.languages">English · Spanish</span></div>
     </footer>
-    <section class="legal-content" id="terms" aria-labelledby="terms-title"><div class="container"><h2 id="terms-title">Terms and conditions</h2><p>Molinex is presented as an academic project. Product availability, features and plan conditions are subject to validation and commercial agreement.</p></div></section>
-    <section class="legal-content" id="privacy" aria-labelledby="privacy-title"><div class="container"><h2 id="privacy-title">Privacy policy</h2><p>This prototype does not transmit or store contact form data. A production version will publish its data practices before collecting personal information.</p></div></section>
+    <section class="legal-content" id="terms" aria-labelledby="terms-title"><div class="container"><h2 id="terms-title" data-i18n="legal.terms-title">Terms and conditions</h2><p data-i18n="legal.terms-description">This public landing presents Molinex as an academic project. Payments, subscriptions and account or mill registration occur only in the Molinex application. Product availability and plan conditions remain subject to validation.</p></div></section>
+    <section class="legal-content" id="privacy" aria-labelledby="privacy-title"><div class="container"><h2 id="privacy-title" data-i18n="legal.privacy-title">Privacy policy</h2><p>When contact is available, submitting sends your name, email, company and message to Molinex to answer your inquiry. If delivery cannot be confirmed, your entries stay in this form. Molinex is an academic project; do not include sensitive information.</p></div></section>
+    <script src="config.js"></script>
+    <script src="app-links.js"></script>
+    <script src="plans.js"></script>
+    <script src="media-config.js"></script>
+    <script src="media.js"></script>
+    <script src="product-video.js"></script>
+    <script src="team.js"></script>
+    <script src="landing-api.js"></script>
+    <script src="contact.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

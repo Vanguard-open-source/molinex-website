@@ -1,13 +1,158 @@
 {
-  "nav": ["Solution", "Features", "Plans"],
-  "hero": ["Operational intelligence for rice mills", "Turn mill data into better decisions.", "Molinex connects production, quality, raw materials and maintenance data so your team can reduce losses, detect anomalies and improve performance.", "Open Molinex App", "Discover Molinex →"],
-  "trust": ["✓ Data in one place", "✓ Built for rice mills", "✓ Web-based SaaS"],
-  "challenge": ["The challenge", "Good decisions need connected information.", "Scattered data", "Unexpected downtime", "Hidden losses"],
-  "feature": ["One platform, clearer operations", "Everything your team needs to see what is happening.", "Operational dashboard", "Lot traceability", "Maintenance control", "Alerts and recommendations"],
-  "audience": ["Designed around your team", "A shared view for every role."],
-  "benefits": ["From data to action", "Benefits your operation can feel."],
-  "process": ["How it works", "A simple path from records to recommendations."],
-  "plans": ["Plans that grow with your mill", "Start with what you need today."],
-  "contact": ["Ready to improve your operation?", "Let’s find the right starting point for your mill.", "Request information"],
-  "more": ["Open Molinex App →", "Custom quote", "Learn more", "Full name", "Work email", "Mill size", "What would you like to improve?", "Demo form: connect a backend before collecting customer requests."]
+  "product": [
+    "About the product",
+    "Get to know Molinex",
+    "Molinex helps rice mills bring production, quality and maintenance records together. Compare yield and quality across lots, follow equipment service history and choose a subscription plan for your mill."
+  ],
+  "nav": [
+    "Solution",
+    "Features",
+    "Plans"
+  ],
+  "hero": [
+    "Operational intelligence for rice mills",
+    "Turn mill data into better decisions.",
+    "Molinex connects production, quality, raw materials and maintenance data so your team can reduce losses, detect anomalies and improve performance.",
+    "Open Molinex App",
+    "Discover Molinex →"
+  ],
+  "trust": [
+    "✓ Data in one place",
+    "✓ Built for rice mills",
+    "✓ Web-based SaaS"
+  ],
+  "challenge": [
+    "The challenge",
+    "Good decisions need connected information.",
+    "Scattered data",
+    "Unexpected downtime",
+    "Hidden losses"
+  ],
+  "feature": [
+    "Rice mill operations",
+    "Production, quality and maintenance in one place.",
+    "Review the records your mill already keeps and see where your team needs to follow up.",
+    "Production records",
+    "Review production records and compare output across lots.",
+    "Quality and yield",
+    "Review milling yield, losses and broken rice to understand differences between lots.",
+    "Equipment maintenance",
+    "Record preventive and corrective work and consult each machine’s service history.",
+    "Lot traceability",
+    "Follow raw materials and production lots from intake through processing."
+  ],
+  "audience": [
+    "For the people who run the mill",
+    "What each role can do in Molinex.",
+    "Administrators",
+    "Compare results across the mill.",
+    "Review production, yield and quality records together to decide which deviations need attention.",
+    "Production operators",
+    "Keep each lot’s record up to date.",
+    "Enter production figures and record issues the team needs to review.",
+    "Maintenance technicians",
+    "Review past work before the next service.",
+    "Check equipment history and record preventive maintenance and repairs."
+  ],
+  "benefits": [
+    "From records to decisions",
+    "Use mill records to decide what to review first.",
+    "Compare production, quality and maintenance records to guide the team’s next steps.",
+    "Yield and losses",
+    "Investigate changes between lots.",
+    "Compare milling yield, losses and broken rice to identify lots that need review.",
+    "Maintenance planning",
+    "Use service history to plan inspections.",
+    "Review past repairs and preventive work when deciding what to inspect next.",
+    "Shared records",
+    "Coordinate follow-up across roles.",
+    "Administrators, operators and technicians can refer to the same records when discussing an issue."
+  ],
+  "process": [
+    "How it works",
+    "A simple path from records to recommendations."
+  ],
+  "plans": [
+    "Plans that grow with your mill",
+    "Start with what you need today."
+  ],
+  "contact": [
+    "Ready to improve your operation?",
+    "Let’s find the right starting point for your mill.",
+    "Request information"
+  ],
+  "page": {
+    "dashboard.overview": "Operational overview",
+    "dashboard.live": "Illustrative",
+    "dashboard.yield": "Production yield",
+    "dashboard.waste": "Waste",
+    "dashboard.alert-title": "Maintenance review",
+    "dashboard.alert-description": "Dryer 02 is shown as an example item to inspect.",
+    "dashboard.disclaimer": "Illustrative interface with fictional values; it does not represent measured results.",
+    "challenge.context": "Rice mills generate valuable information at every stage, but production, quality, raw material and maintenance records are often separated across spreadsheets, paper records or disconnected systems.",
+    "challenge.impact": "That makes it harder to understand why losses happen, respond to equipment issues and protect the quality of the final product.",
+    "challenge.scattered": "Important information is difficult to find and compare.",
+    "challenge.downtime": "Reactive maintenance can interrupt production and increase costs.",
+    "challenge.losses": "Waste, broken rice and quality deviations can be detected too late.",
+    "process.description": "Start with the information your mill already generates. Molinex organizes it so each role can review the records that need attention.",
+    "process.collect-title": "Register operations",
+    "process.collect-description": "Bring together production, quality, raw material and maintenance records.",
+    "process.review-title": "Review the operation",
+    "process.review-description": "Consult indicators, lots and equipment history from one operational view.",
+    "process.act-title": "Coordinate follow-up",
+    "process.act-description": "Use shared records to investigate deviations and prioritize work.",
+    "plans.description": "Choose the operational visibility that matches the size and goals of your business.",
+    "footer.tagline": "Operational visibility for better rice milling.",
+    "footer.explore": "Explore",
+    "footer.solution": "Solution",
+    "footer.features": "Features",
+    "footer.benefits": "Benefits",
+    "footer.plans": "Plans",
+    "footer.legal": "Legal",
+    "footer.terms": "Terms and conditions",
+    "footer.privacy": "Privacy policy",
+    "footer.copyright": "© 2026 Vanguard. Molinex is an academic project.",
+    "footer.languages": "English · Spanish",
+    "legal.terms-title": "Terms and conditions",
+    "legal.terms-description": "This public landing presents Molinex as an academic project. Payments, subscriptions and account or mill registration occur only in the Molinex application. Product availability and plan conditions remain subject to validation.",
+    "legal.privacy-title": "Privacy policy",
+    "home.explore": "Explore Molinex",
+    "home.product": "Product",
+    "home.product-description": "Discover what Molinex can do for your mill.",
+    "home.team": "Vanguard team",
+    "home.team-description": "Meet the five people behind Molinex.",
+    "home.plans": "Subscription plans",
+    "home.plans-description": "Compare the options for your operation."
+  },
+  "contactExperience": {
+    "intro": "Tell us about your mill and the challenges you want to solve.",
+    "labels": [
+      "Full name",
+      "Work email",
+      "Company or mill",
+      "What would you like to improve?"
+    ],
+    "help": "All fields are required. Include up to 2,000 characters in your message.",
+    "idle": "Your inquiry is only confirmed after the server accepts it.",
+    "invalid": "Check the required fields, email and character limits.",
+    "sending": "Sending inquiry…",
+    "sent": "Thank you. Molinex confirmed and stored your inquiry.",
+    "rejected": "Your inquiry was not accepted. Review the fields and try again; your entries are preserved.",
+    "error": "We could not confirm receipt. Your entries are preserved. Check your connection before trying again.",
+    "unavailable": "Contact is temporarily unavailable. Your entries are preserved; please try again later.",
+    "submit": "Request information",
+    "validation": "Enter a value within the indicated character limit.",
+    "privacy": "When contact is available, submitting sends your name, email, company and message to Molinex to answer your inquiry. If delivery cannot be confirmed, your entries stay in this form. Molinex is an academic project; do not include sensitive information."
+  },
+  "team": {
+    "eyebrow": "About the team",
+    "title": "Meet Vanguard, the team behind Molinex.",
+    "intro": "Five students collaborating on Molinex, an academic project for rice mills.",
+    "nav": "Team",
+    "members": "Vanguard members",
+    "videoTitle": "Meet the Vanguard team",
+    "videoDescription": "Get to know the five members and their contributions to Molinex. The team video will appear here when it is available.",
+    "play": "Play the team video",
+    "link": "Watch the team video on YouTube"
+  }
 }
