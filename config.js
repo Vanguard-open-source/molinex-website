@@ -19,10 +19,10 @@
 
   function resolve(settings = {}, location = {}) {
     const local = loopbackHosts.has(location.hostname);
-    let sameOriginApi = null;
-    try { sameOriginApi = new URL('/api/v1', location.origin).href; } catch {}
     const defaults = {
-      apiBaseUrl: local ? 'http://127.0.0.1:8080/api/v1' : sameOriginApi,
+      apiBaseUrl: local
+        ? 'http://127.0.0.1:8080/api/v1'
+        : 'https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1',
       appBaseUrl: local ? 'http://127.0.0.1:4200' : 'https://lemon-meadow-06ea8a41e.1.azurestaticapps.net'
     };
     const errors = [];

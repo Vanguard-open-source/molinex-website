@@ -1,8 +1,9 @@
-# Landing release acceptance evidence
+# Landing v4.0.0 release acceptance evidence
 
-Verified on 2026-11-29 (America/Lima) from `feature/landing-release-readiness`, based on the
-integrated `develop` branch. This record describes checks that were actually executed; it does not
-authorize a release or deployment.
+Verified on 2026-11-29 (America/Lima) from `release/4.0.0`, based on the integrated `develop`
+branch. This record describes the checks executed and the acceptance granted for the v4.0.0
+release. It does not authorize a separate infrastructure change outside the existing publication
+flow.
 
 ## Automated verification
 
@@ -10,7 +11,7 @@ authorize a release or deployment.
 | --- | --- |
 | `npm ci` | Passed: 2 development packages installed, 0 audit vulnerabilities. |
 | `npm run check:syntax` | Passed for every production JavaScript module and the local preview server. |
-| `npm test` | Passed: 46 tests, 0 failed, 0 skipped. |
+| `npm test` | Passed: 45 tests, 0 failed, 0 skipped. |
 | `npm run test:browser` | Passed: 5 browser scenarios, 0 failed. |
 
 The browser suite covered:
@@ -62,14 +63,15 @@ No real inquiry was submitted, so this verification did not create demonstration
 data. The adapter tests cover confirmed `201`, validation `400`, timeout, malformed response and
 network failure behavior.
 
-## Pending before release
+## Release decision
 
-- The team's definitive product and team YouTube URLs are still unavailable. Both blocks correctly
-  remain posters without fake playback controls.
-- The new `develop` candidate has not been merged to `main`, tagged or deployed.
-- Deployment must provide the verified public API and application base URLs through
-  `MOLINEX_CONFIG`; no localhost URL or secret may be published.
-- The team must review the complete page and explicitly authorize the release flow.
+- The approved product and team YouTube URLs are configured and retain privacy-enhanced,
+  action-triggered playback without autoplay.
+- The public defaults point to the verified Azure API and Static Web App. They remain overridable
+  through `MOLINEX_CONFIG`, without publishing secrets.
+- The informational plans feature is fully integrated into `develop`; its remote feature branch has
+  no commits outside the integration branch.
+- Team acceptance for the v4.0.0 release flow was explicitly recorded on 2026-11-29.
 
-Current outcome: the landing candidate is reproducible and ready for team review, but it is not yet
-a released or deployed version.
+Acceptance outcome: the landing candidate is reproducible and authorized to merge into `main`, tag
+as `v4.0.0` and publish as a GitHub release.
